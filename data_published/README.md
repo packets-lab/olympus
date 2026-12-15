@@ -2,7 +2,8 @@
 
 This directory bundles the available numeric data, run metadata and PDF
 figures from the Olympusv2 upload and working tree. [manifest.csv](manifest.csv)
-records the source and SHA-256 hashes. CSVs and PDFs are copied byte for byte.
+records the source and SHA-256 hashes. Source CSVs and PDFs are copied byte
+for byte. The recovered benchmark CSVs are generated from PDF vectors.
 Resolved configurations and run metadata have the original machine-specific
 project path replaced with `${OLYMPUS_SOURCE_ROOT}`. The manifest records both
 the source and sanitized hashes. These sanitized paths are for documentation;
@@ -29,7 +30,9 @@ contain the missing source CSVs as embedded files.
 
 ## Benchmark data
 
-`benchmarks/astraea_sim_points.csv` is an existing aggregate-points file from
+[benchmarks/](benchmarks/README.md) contains approximate inter-RTT, intra-RTT
+and efficiency aggregates recovered from the original vector figures, plus
+the existing `astraea_sim_points.csv` aggregate-points file from
 the working Olympusv2 tree. Its rows contain the values, uncertainties and
 sample counts recorded in that file. It covers only the simulation-trained
 Astraea recreation and is not a replacement for the full benchmark dataset.
@@ -38,9 +41,9 @@ The uploaded paper-figure script reads `intra/data/summary.csv`,
 `inter/data/summary.csv` and `efficiency/data/metrics.csv`. Those input files
 were not found in either the uploaded benchmark directory or the working
 benchmark data directories. Episode-return CSVs and per-trial benchmark CSVs
-were also absent from the upload. Consequently this bundle cannot reproduce
-the complete comparison figures or episode-return plots. No values were
-inferred from the PDFs.
+were also absent from the upload. Consequently this bundle does not include the original trial measurements or
+the source CSVs for episode-return plots. Values in `benchmarks/recovered/`
+are explicitly labeled approximations extracted from the PDFs.
 
 Checkpoint weights, replay buffers and PNG files are not included. See
 [weights](../WEIGHTS.md) for the separately distributed models.

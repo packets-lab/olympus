@@ -1,0 +1,13 @@
+approach,rtt_ms,normalized_delay_mean_approx,normalized_throughput_mean_approx
+astraea-paper,10,1.71966,0.889207
+astraea-paper,100,1.236684,0.79125
+astraea-olympus,10,1.791498,0.92826
+astraea-olympus,100,1.331017,0.889459
+astraea-olympus-sim,10,1.41475,0.867024
+astraea-olympus-sim,100,1.102505,0.910211
+orca-paper,10,1.694431,0.935594
+orca-paper,100,1.84928,0.923715
+orca-olympus,10,1.142035,0.941887
+orca-olympus,100,1.55231,0.931233
+dreamer,10,1.004411,0.719745
+dreamer,100,1.009562,0.780979
