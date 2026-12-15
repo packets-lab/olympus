@@ -10,14 +10,14 @@ dedicated machine and run one training, evaluation or deployment job at a time.
 | YAML under `olympus/configs/training/` | Learner | Collection | Episode budget |
 | --- | --- | --- | ---: |
 | [config.yaml](olympus/configs/training/config.yaml) | MA-Dreamer | Mininet, multiple flows and RTTs | 5,000 |
-| [astraea.yaml](olympus/configs/training/other/astraea.yaml) | MA-TD3 | Mininet | 1,000 |
-| [orca.yaml](olympus/configs/training/paper/orca.yaml) | Orca | Mininet | 1,000 |
+| [astraea_recreation.yaml](olympus/configs/training/paper_models/astraea_recreation.yaml) | MA-TD3 | Mininet | 1,000 |
+| [orca_recreation.yaml](olympus/configs/training/paper_models/orca_recreation.yaml) | Orca | Mininet | 1,000 |
 | [orca_raynet.yaml](olympus/configs/training/other/orca_raynet.yaml) | Orca | RayNet | 1,000 |
 | [dreamer_simulation.yaml](olympus/configs/training/other/dreamer_simulation.yaml) | DreamerV3 | RayNet | 1,000 |
-| [dreamer.yaml](olympus/configs/training/paper/dreamer.yaml) | DreamerV3 | RayNet warmup, then Mininet with mixed replay | 1,000 |
+| [dreamer.yaml](olympus/configs/training/paper_models/dreamer.yaml) | DreamerV3 | RayNet warmup, then Mininet with mixed replay | 1,000 |
 | [unify.yaml](olympus/configs/training/other/unify.yaml) | DreamerV3 | Mixed collection | 4,000 |
 | [unify_testing.yaml](olympus/configs/training/other/unify_testing.yaml) | DreamerV3 | Mixed collection | 4,000 |
-| [proteus.yaml](olympus/configs/training/other/proteus.yaml) | SAC | Mininet | 500 |
+| [continual_sac.yaml](olympus/configs/training/paper_models/continual_sac.yaml) | SAC | Mininet | 500 |
 | [proteus_champion.yaml](olympus/configs/training/other/proteus_champion.yaml) | SAC | Mininet with a held-out deployment regime | 400 |
 
 The [training inventory](olympus/configs/training/README.md) distinguishes the

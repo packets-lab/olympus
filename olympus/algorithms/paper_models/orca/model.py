@@ -4,7 +4,7 @@ This follows the public Soheil-ab/Orca implementation more closely than the
 generic recurrent TD3 path:
 
 * The observation (repo's 7 compact features + flat `rec_dim` history, instead
-  of an LSTM) is a runtime state plugin — algorithms/orca/states/orca_repo.py —
+  of an LSTM) is a runtime state plugin — algorithms/paper_models/orca/states/orca_repo.py —
   loaded here via `load_state_module`; the reward is likewise a runtime plugin
   (rewards/orca.py). Neither is baked into this model.
 * Actor actions remain bounded in `[-1, 1]`; the selected Olympus action
@@ -34,7 +34,7 @@ _ACTION_PLUGIN = load_action_module()
 
 # The observation (Orca's 7 features + rec_dim flat history) is a runtime state
 # plugin, resolved through the normal state-plugin system — see
-# algorithms/orca/states/orca_repo.py. It defaults to orca_repo but is swappable
+# algorithms/paper_models/orca/states/orca_repo.py. It defaults to orca_repo but is swappable
 # via runtime.state; the learner only needs STATE_DIM / normalize_state / meta.
 STATE_NAME = current_state_name(default='orca_repo')
 _STATE_PLUGIN = load_state_module('orca', STATE_NAME)

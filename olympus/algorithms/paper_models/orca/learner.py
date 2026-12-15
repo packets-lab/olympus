@@ -25,7 +25,7 @@ import torch.optim as optim
 import yaml
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_PKG = os.path.dirname(os.path.dirname(_HERE))
+_PKG = os.path.dirname(os.path.dirname(os.path.dirname(_HERE)))
 _ROOT = os.path.dirname(_PKG)
 sys.path.insert(0, _ROOT)
 sys.path.insert(0, _HERE)
@@ -34,7 +34,7 @@ from olympus.common.mixed_replay import (
     build_mixed_replay,
 )
 
-from olympus.algorithms.orca.model import (
+from olympus.algorithms.paper_models.orca.model import (
     ACTION_DIM,
     STATE_DIM,
     Actor,

@@ -118,7 +118,8 @@ def _reward_dim(state_dict, bins):
 
 def load(cfg: dict, checkpoint: str, implementation: str, device='cpu'):
     """Return ``(joint, local, info)`` adapters for ``checkpoint``."""
-    module = importlib.import_module(f'olympus.algorithms.{implementation}.model')
+    from olympus.common.registry import model_module
+    module = model_module(implementation)
     ckpt = torch.load(checkpoint, map_location='cpu', weights_only=False)
     meta = ckpt.get('state_meta') or {}
     state_dim = int(meta.get('state_dim') or module.STATE_DIM)

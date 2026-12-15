@@ -10,7 +10,7 @@
 
 # Run (emulation needs root for the Mininet pool):
 #   sudo mn -c
-#   sudo -E env PATH="$PATH" HOME="$HOME" ./venv_training/bin/python olympus/train.py --config olympus/configs/training/paper/dreamer.yaml
+#   sudo -E env PATH="$PATH" HOME="$HOME" ./venv_training/bin/python olympus/train.py --config olympus/configs/training/paper_models/dreamer.yaml
 
 runtime:
   algorithm: dreamer_v3

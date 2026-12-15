@@ -8,16 +8,16 @@ import numpy as np
 import torch
 import yaml
 
-from olympus.algorithms.sac.learner import (
+from olympus.algorithms.paper_models.sac.learner import (
     DistillationMemory,
     Learner,
     ReplayBuffer,
     UpdateBudget,
 )
-from olympus.algorithms.sac import learner as sac_learner
-from olympus.algorithms.sac.model import Experience
-from olympus.algorithms.sac.model import STATE_DIM
-from olympus.algorithms.sac import worker as sac_worker
+from olympus.algorithms.paper_models.sac import learner as sac_learner
+from olympus.algorithms.paper_models.sac.model import Experience
+from olympus.algorithms.paper_models.sac.model import STATE_DIM
+from olympus.algorithms.paper_models.sac import worker as sac_worker
 from olympus.deployment_crl import run
 from olympus.deployment_crl import worker
 

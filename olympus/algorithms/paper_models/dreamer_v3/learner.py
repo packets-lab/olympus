@@ -42,12 +42,12 @@ import torch.optim as optim
 import yaml
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_PKG = os.path.dirname(os.path.dirname(_HERE))
+_PKG = os.path.dirname(os.path.dirname(os.path.dirname(_HERE)))
 _ROOT = os.path.dirname(_PKG)
 sys.path.insert(0, _ROOT)
 sys.path.insert(0, _HERE)
 
-from olympus.algorithms.dreamer_v3.model import (
+from olympus.algorithms.paper_models.dreamer_v3.model import (
     WorldModel, Actor, Critic, Experience,
     STATE_DIM, ACTION_DIM,
     TwoHot, ReturnEMA,

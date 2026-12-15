@@ -32,11 +32,11 @@ from multiprocessing.managers import BaseManager
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ALG_DIR = os.path.dirname(_HERE)
-_PKG = os.path.dirname(_ALG_DIR)
+_PKG = os.path.dirname(os.path.dirname(_ALG_DIR))
 _ROOT = os.path.dirname(_PKG)
 sys.path.insert(0, _ROOT)
 
-from olympus.algorithms.ma_td3 import model
+from olympus.algorithms.paper_models.ma_td3 import model
 from olympus.common.action_plugins import load_action_module
 from olympus.common.async_pusher import AsyncPusher
 from olympus.common.bbr_probe import BbrProbe

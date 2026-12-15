@@ -22,7 +22,7 @@ The IPC / replay / checkpoint scaffolding is intentionally shared idiom with
 the td3 learner so runs are directly comparable.
 
 Usage (started by orchestrator):
-  python olympus/algorithms/sac/learner.py --config olympus/configs/training/config.yaml
+  python olympus/algorithms/paper_models/sac/learner.py --config olympus/configs/training/config.yaml
 """
 
 import argparse
@@ -47,12 +47,12 @@ import torch.optim as optim
 import yaml
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_PKG = os.path.dirname(os.path.dirname(_HERE))
+_PKG = os.path.dirname(os.path.dirname(os.path.dirname(_HERE)))
 _ROOT = os.path.dirname(_PKG)
 sys.path.insert(0, _ROOT)
 sys.path.insert(0, _HERE)
 
-from olympus.algorithms.sac.model import (
+from olympus.algorithms.paper_models.sac.model import (
     Actor, TwinCritic, Experience,
     STATE_DIM, ACTION_DIM,
     actor_arch_from_checkpoint, actor_distillation_loss, actor_loss,

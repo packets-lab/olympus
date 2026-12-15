@@ -54,12 +54,12 @@ class FlowPolicy:
         os.environ["SAO_STATE_CONFIG"] = json.dumps(
             config.get("state_options", {}) or {})
         try:
-            self.module = importlib.import_module(
-                f"olympus.algorithms.{implementation}.model")
+            from olympus.common.registry import model_module
+            self.module = model_module(implementation)
         except ImportError as exc:
             raise ValueError(
                 f"unknown algorithm implementation {implementation!r}: no "
-                f"olympus.algorithms.{implementation}.model") from exc
+                f"{implementation!r} model package") from exc
         if not hasattr(self.module, "build_policy"):
             raise ValueError(
                 f"implementation {implementation!r} cannot be deployed: its model "

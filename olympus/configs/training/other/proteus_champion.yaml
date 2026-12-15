@@ -1,7 +1,7 @@
 # Proteus champion policy: recurrent SAC trained on the restricted sweep that
 # holds out the continual-learning exhibition's target regime.
 #
-# This is olympus/configs/training/other/proteus.yaml with three deliberate differences:
+# This is olympus/configs/training/paper_models/continual_sac.yaml with three deliberate differences:
 #   1. environment_setup: proteus_champion (100 Mbps / 100 ms / 0.5x BDP held out)
 #   2. outputs.root:      olympus/models/proteus_champion
 #   3. continual.persist_replay: true, so the champion's replay buffer survives

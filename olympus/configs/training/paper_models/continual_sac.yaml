@@ -3,7 +3,7 @@
 # Train:
 #   sudo mn -c
 #   sudo -E ./venv_training/bin/python olympus/train.py \
-#     --config olympus/configs/training/other/proteus.yaml
+#     --config olympus/configs/training/paper_models/continual_sac.yaml
 
 runtime:
   algorithm: sac

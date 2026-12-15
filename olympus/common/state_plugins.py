@@ -40,8 +40,9 @@ def load_state_module(algorithm: str, state_name: str = None):
     if '.' in state_name:
         return importlib.import_module(state_name)
 
+    from olympus.common.registry import algorithm_package
     module_names = [
-        f'olympus.algorithms.{algorithm}.states.{state_name}',
+        f'{algorithm_package(algorithm)}.states.{state_name}',
         f'olympus.states.{state_name}',
     ]
     for module_name in module_names:

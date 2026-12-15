@@ -1,6 +1,6 @@
 # MA-Dreamer
 
-MA-Dreamer is [`dreamer_v3`](../dreamer_v3) extended to jointly train several
+MA-Dreamer is [`dreamer_v3`](../paper_models/dreamer_v3) extended to jointly train several
 congestion-control flows that share one episode, using a training-only global
 world model to produce a *shared* imagined rollout for every agent. It is a
 multi-agent, CTDE (centralized-training, decentralized-execution) world-model
@@ -9,7 +9,7 @@ process per flow, one learner shared by the whole episode.
 
 This document assumes familiarity with `dreamer_v3` (categorical RSSM,
 symlog/twohot heads, imagined lambda-returns — see
-[`dreamer_v3/model.py`](../dreamer_v3/model.py)) and describes only what
+[`dreamer_v3/model.py`](../paper_models/dreamer_v3/model.py)) and describes only what
 changes to make it multi-agent. [`../README.md`](../README.md) covers the
 generic learner/model/worker architecture both packages follow.
 
@@ -38,7 +38,7 @@ are trained against multi-agent dynamics instead of single-agent ones.
 Both are defined in [`model.py`](model.py) and reuse the exact same
 `Encoder`, `Decoder`, `RSSM`, `RewardHead`, `ContinueHead`, `TwoHot`,
 `kl_categorical`, and `lambda_return` building blocks from
-[`dreamer_v3/model.py`](../dreamer_v3/model.py) — nothing about the core
+[`dreamer_v3/model.py`](../paper_models/dreamer_v3/model.py) — nothing about the core
 world-model math changes, only what it's built on top of.
 
 Only one `Actor` and one `Critic` exist (parameter-shared across flows, same

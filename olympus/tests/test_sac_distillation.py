@@ -4,8 +4,8 @@ import unittest
 import numpy as np
 import torch
 
-from olympus.algorithms.sac.learner import DistillationMemory
-from olympus.algorithms.sac.model import (
+from olympus.algorithms.paper_models.sac.learner import DistillationMemory
+from olympus.algorithms.paper_models.sac.model import (
     ACTION_DIM,
     STATE_DIM,
     Actor,

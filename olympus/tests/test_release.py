@@ -118,3 +118,13 @@ class ReleaseTest(unittest.TestCase):
             calc.step(raw)
             self.assertEqual(calc.last_components['flow_present'], active)
             self.assertEqual(calc.last_components['active_flows'], count)
+
+    def test_paper_models_are_grouped_and_resolve(self):
+        models = {'sac', 'dreamer_v3', 'orca', 'ma_td3'}
+        self.assertEqual(registry.PAPER_MODELS, models)
+        for name in models:
+            with self.subTest(model=name):
+                package = registry.algorithm_module(name)
+                self.assertIn('paper_models', Path(package.__file__).parts)
+                self.assertTrue(Path(registry.learner_script(name)).is_file())
+                self.assertTrue(Path(registry.worker_script(name)).is_file())

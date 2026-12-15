@@ -94,7 +94,8 @@ def contract(algorithm, state_name):
     os.environ["SAO_STATE"] = state_name
     os.environ.setdefault("SAO_ACTION_NAME", "cwnd_multiplier")
     torch.manual_seed(0)
-    module = importlib.import_module(f"olympus.algorithms.{algorithm}.model")
+    from olympus.common.registry import model_module
+    module = model_module(algorithm)
     ckpt = _synthetic_checkpoint(algorithm, module)
 
     policy = module.build_policy(ckpt, {}, {}, device="cpu",
@@ -228,7 +229,8 @@ def synthetic_equivalence(algorithm):
     os.environ["SAO_ACTION_NAME"] = "cwnd_multiplier"
     os.environ["SAO_ACTION_CONFIG"] = "{}"
     torch.manual_seed(7)
-    module = importlib.import_module(f"olympus.algorithms.{algorithm}.model")
+    from olympus.common.registry import model_module
+    module = model_module(algorithm)
     ckpt = _synthetic_checkpoint(algorithm, module)
     meta = module.state_meta if algorithm == "ma_dreamer" else module.model_state_meta
     ckpt["state_meta"] = meta()

@@ -19,7 +19,9 @@ class RegistryTest(unittest.TestCase):
     def test_worker_script_resolves(self):
         for name in ('ma_dreamer', 'ma_td3', 'dreamer_v3'):
             self.assertIn(
-                os.path.join('olympus', 'algorithms', name, 'worker.py'),
+                os.path.join('olympus', 'algorithms',
+                             *(['paper_models'] if name in registry.PAPER_MODELS else []),
+                             name, 'worker.py'),
                 registry.worker_script(name))
 
     def test_action_plugins_resolve(self):

@@ -31,7 +31,7 @@ from olympus.common.state_plugins import (
     load_state_module,
 )
 from olympus.common import policy as policy_contract
-from olympus.algorithms.dreamer_v3.model import (
+from olympus.algorithms.paper_models.dreamer_v3.model import (
     ACTION_DIM,
     Actor,
     ContinueHead,

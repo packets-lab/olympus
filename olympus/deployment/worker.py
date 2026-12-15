@@ -111,11 +111,11 @@ def run():
         "OLYMPUS_FLOW_ID", "OC_FLOW_ID", "ASTRAEA_FLOW_ID")
 
     # Orca hands the connection to the agent only after startup: the base CC
-    # (cubic, per `listener_cc` in olympus/configs/training/paper/orca.yaml) owns cwnd for a fixed
+    # (cubic, per `listener_cc` in olympus/configs/training/paper_models/orca_recreation.yaml) owns cwnd for a fixed
     # warmup, then the agent takes over permanently. Deploying without this
     # puts the actor in a regime it never saw in replay.
     #
-    # Unlike algorithms/orca/worker.py, the handoff here is purely time-based:
+    # Unlike algorithms/paper_models/orca/worker.py, the handoff here is purely time-based:
     # the training worker also releases on the first loss (its proxy for the
     # end of slow start), which on a lossy link can fire in tens of ms.
     warmup_default = algorithm == "orca"

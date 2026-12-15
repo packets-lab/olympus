@@ -46,7 +46,7 @@ approaches:
   plot_label: Astraea (Olympus)
   protocol: astraea
   marker: '2'
-  config: olympus/configs/training/other/astraea.yaml
+  config: olympus/configs/training/paper_models/astraea_recreation.yaml
   checkpoint: olympus/models/reps/ma_td3_20260723-234929/checkpoints/ma_td3_450_cwnd_model.pt
 - data_folder: orca-paper
   name: orca-paper

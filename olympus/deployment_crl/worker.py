@@ -64,7 +64,7 @@ def _round_tag() -> str:
 
 def main() -> None:
     prepare_worker_environment()
-    from olympus.algorithms.sac.worker import run
+    from olympus.algorithms.paper_models.sac.worker import run
     run()
 
 

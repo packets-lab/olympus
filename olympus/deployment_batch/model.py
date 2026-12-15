@@ -50,8 +50,8 @@ class BatchPolicy:
         os.environ["SAO_ACTION_CONFIG"] = json.dumps(action_options)
         os.environ["SAO_STATE"] = self.state_name
         os.environ["SAO_STATE_CONFIG"] = json.dumps(config.get("state_options", {}) or {})
-        self.module = importlib.import_module(
-            f"olympus.algorithms.{self.algorithm}.model")
+        from olympus.common.registry import model_module
+        self.module = model_module(self.algorithm)
         if hasattr(self.module, "assert_checkpoint_state_compatible"):
             self.module.assert_checkpoint_state_compatible(ckpt, checkpoint)
         self.deterministic = bool((config.get("deployment", {}) or {}).get(

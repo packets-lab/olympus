@@ -16,7 +16,7 @@ delayed policy updates — the released agent used policy_delay=20, Huber loss,
 tau=0.005, gamma=0.98).
 
 Usage (started by the orchestrator):
-  python olympus/algorithms/ma_td3/learner.py --config <resolved.yaml> --port 6301
+  python olympus/algorithms/paper_models/ma_td3/learner.py --config <resolved.yaml> --port 6301
 """
 
 import argparse
@@ -40,12 +40,12 @@ import torch.optim as optim
 import yaml
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_PKG = os.path.dirname(os.path.dirname(_HERE))
+_PKG = os.path.dirname(os.path.dirname(os.path.dirname(_HERE)))
 _ROOT = os.path.dirname(_PKG)
 sys.path.insert(0, _ROOT)
 sys.path.insert(0, _HERE)
 
-from olympus.algorithms.ma_td3.model import (
+from olympus.algorithms.paper_models.ma_td3.model import (
     ACTION_DIM,
     ACTION_MAX,
     ACTION_MIN,

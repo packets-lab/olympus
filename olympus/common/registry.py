@@ -13,6 +13,12 @@ import importlib.util
 
 
 _BASE = 'olympus'
+PAPER_MODELS = frozenset({'sac', 'dreamer_v3', 'orca', 'ma_td3'})
+
+
+def algorithm_package(name: str) -> str:
+    group = '.paper_models' if name in PAPER_MODELS else ''
+    return f'{_BASE}.algorithms{group}.{name}'
 
 
 def _script_path(module_name: str) -> str:
@@ -30,7 +36,7 @@ def _script_path(module_name: str) -> str:
 
 def algorithm_module(name: str):
     """Return the algorithm package selected by config."""
-    return importlib.import_module(f'{_BASE}.algorithms.{name}')
+    return importlib.import_module(algorithm_package(name))
 
 
 def is_multi_agent(name: str) -> bool:
@@ -46,12 +52,12 @@ def is_multi_agent(name: str) -> bool:
 
 def model_module(name: str):
     """Return the selected algorithm's model module."""
-    return importlib.import_module(f'{_BASE}.algorithms.{name}.model')
+    return importlib.import_module(f'{algorithm_package(name)}.model')
 
 
 def learner_script(name: str) -> str:
     """Return a filesystem path for the selected algorithm's learner script."""
-    return _script_path(f'{_BASE}.algorithms.{name}.learner')
+    return _script_path(f'{algorithm_package(name)}.learner')
 
 
 def worker_script(name: str) -> str:
@@ -60,7 +66,7 @@ def worker_script(name: str) -> str:
     Every algorithm must provide algorithms/<name>/worker.py so rollout
     behavior is explicit and versioned with the algorithm.
     """
-    return _script_path(f'{_BASE}.algorithms.{name}.worker')
+    return _script_path(f'{algorithm_package(name)}.worker')
 
 
 def reward_module(name: str):

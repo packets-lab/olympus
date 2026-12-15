@@ -1,7 +1,7 @@
 # Orca recreation on RayNet (Abbasloo, Yen & Chao, "Classic Meets Learning",
-# SIGCOMM '20) — the RayNet/OMNeT++ twin of olympus/configs/training/paper/orca.yaml.
+# SIGCOMM '20) — the RayNet/OMNeT++ twin of olympus/configs/training/paper_models/orca_recreation.yaml.
 #
-# Identical Orca learner, state, reward and action to olympus/configs/training/paper/orca.yaml; the ONLY
+# Identical Orca learner, state, reward and action to olympus/configs/training/paper_models/orca_recreation.yaml; the ONLY
 # difference is the collection backend: link conditions come from the RayNet
 # OMNeT++ simulator instead of Mininet.  RayNet tolerates running without root.
 #
@@ -11,11 +11,11 @@
 #   sudo -E env PATH="$PATH" HOME="$HOME" python3 olympus/orchestrator.py --config olympus/configs/training/other/orca_raynet.yaml
 #
 # Orca is a single-agent deep-RL congestion controller. The learner is the
-# ORCA-repo-style TD3 in olympus/algorithms/orca (MULTI_AGENT = False), running
+# ORCA-repo-style TD3 in olympus/algorithms/paper_models/orca (MULTI_AGENT = False), running
 # as one policy per flow — Orca's single-policy-per-flow deployment.
 #
 # State and reward are both Orca's own runtime plugins (selected below):
-#   * state  (olympus/algorithms/orca/states/orca_repo.py): 7 compact features
+#   * state  (olympus/algorithms/paper_models/orca/states/orca_repo.py): 7 compact features
 #     per step (thr/max_bw, pacing/max_bw, loss penalty, samples/cwnd, delta_t,
 #     min_rtt/srtt, delay_metric) stacked over a flat rec_dim=10 history
 #     (70-dim policy input). On RayNet these are derived from the raw TCP metrics

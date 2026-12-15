@@ -12,7 +12,7 @@ with (Eq. 4-6):
     R_stab = mean_i(std_w(thr_i) / avg_thr_i)        (across w MTPs)
 
 and is bounded to (-c0, c0). Only the learner sees all flows, so the true
-team reward is assembled there (``algorithms/ma_td3/model.astraea_team_reward``)
+team reward is assembled there (``algorithms/paper_models/ma_td3/model.astraea_team_reward``)
 from the per-flow statistics each worker pushes. This worker-side plugin
 provides:
 

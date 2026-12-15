@@ -22,11 +22,11 @@ from multiprocessing.managers import BaseManager
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ALG_DIR = os.path.dirname(_HERE)
-_PKG = os.path.dirname(_ALG_DIR)
+_PKG = os.path.dirname(os.path.dirname(_ALG_DIR))
 _REPO = os.path.dirname(_PKG)
 sys.path.insert(0, _REPO)
 
-from olympus.algorithms.orca import model
+from olympus.algorithms.paper_models.orca import model
 from olympus.common.action_plugins import load_action_module
 from olympus.common.async_pusher import AsyncPusher
 from olympus.common.pace import sleep_to_grid
@@ -213,7 +213,7 @@ def run():
 
     # State and reward are both runtime plugins (runtime.state / runtime.reward,
     # defaulting to orca_repo / orca) rather than a transform baked into the
-    # learner — see algorithms/orca/states/orca_repo.py and rewards/orca.py.
+    # learner — see algorithms/paper_models/orca/states/orca_repo.py and rewards/orca.py.
     # model.normalize_state is the selected state plugin (7 features + rec_dim
     # history stacking, returning the STATE_DIM policy input).
     reward_calc = reward_module(reward_name).make_reward_calc()

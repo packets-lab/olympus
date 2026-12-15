@@ -1,6 +1,6 @@
 # Olympus DreamerV3 — 100% RayNet simulation pre-training.
 #
-# The RayNet/OMNeT++ twin of olympus/configs/training/paper/dreamer.yaml: identical DreamerV3 learner,
+# The RayNet/OMNeT++ twin of olympus/configs/training/paper_models/dreamer.yaml: identical DreamerV3 learner,
 # state, reward, action and network architecture; the ONLY difference is the
 # collection backend — every transition comes from the RayNet simulator instead
 # of Mininet emulation (RayNet tolerates running without root).
@@ -11,10 +11,10 @@
 #      (or via the orchestrator for the stratified multi-slot collection below:)
 #        sudo -E env PATH="$PATH" HOME="$HOME" python3 olympus/orchestrator.py --config olympus/configs/training/other/dreamer_simulation.yaml
 #   2. Point the EMULATION config at that checkpoint and resume on Mininet:
-#        # in olympus/configs/training/paper/dreamer.yaml -> algorithms.dreamer_v3.training.resume_from:
+#        # in olympus/configs/training/paper_models/dreamer.yaml -> algorithms.dreamer_v3.training.resume_from:
 #        #   olympus/models/olympus/dreamer_v3_<sim-run>/checkpoints/dreamer_v3_<N>_cwnd_model.pt
 #        sudo mn -c
-#        sudo -E env PATH="$PATH" HOME="$HOME" ./venv_training/bin/python olympus/train.py --config olympus/configs/training/paper/dreamer.yaml
+#        sudo -E env PATH="$PATH" HOME="$HOME" ./venv_training/bin/python olympus/train.py --config olympus/configs/training/paper_models/dreamer.yaml
 #
 # WHY IT RESUMES CLEANLY: on resume the orchestrator copies this run's
 # `algorithms.dreamer_v3` block (architecture + training) from the checkpoint's
@@ -22,7 +22,7 @@
 # outputs / paths. So the emulation run inherits the sim-trained weights and
 # hyperparameters while collecting from Mininet. For the load to line up, the
 # `runtime` (state/reward/action) and the `agent` architecture block here MUST
-# stay byte-for-byte identical to olympus/configs/training/paper/dreamer.yaml — they are.
+# stay byte-for-byte identical to olympus/configs/training/paper_models/dreamer.yaml — they are.
 
 runtime:
   algorithm: dreamer_v3

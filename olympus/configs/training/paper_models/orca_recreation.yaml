@@ -2,17 +2,17 @@
 #
 # Run:
 #   sudo mn -c
-#   sudo -E env PATH="$PATH" HOME="$HOME" python3 olympus/orchestrator.py --config olympus/configs/training/paper/orca.yaml
+#   sudo -E env PATH="$PATH" HOME="$HOME" python3 olympus/orchestrator.py --config olympus/configs/training/paper_models/orca_recreation.yaml
 #
 # Orca is a single-agent deep-RL congestion controller. The learner is the
-# ORCA-repo-style TD3 in olympus/algorithms/orca (MULTI_AGENT = False); with a
+# ORCA-repo-style TD3 in olympus/algorithms/paper_models/orca (MULTI_AGENT = False); with a
 # multi-flow environment it runs as lagged self-play, matching Orca's
 # single-policy-per-flow deployment.
 #
 # State and reward are both Orca's own, but each lives in a runtime plugin
 # (selected by runtime.state / runtime.reward below), not baked into the
 # learner:
-#   * state  (olympus/algorithms/orca/states/orca_repo.py): 7 compact features
+#   * state  (olympus/algorithms/paper_models/orca/states/orca_repo.py): 7 compact features
 #     per step (thr/max_bw, pacing/max_bw, loss penalty, samples/cwnd, delta_t,
 #     min_rtt/srtt, delay_metric) stacked over a flat rec_dim=10 history
 #     (70-dim policy input) — Orca's flat-history analogue of an LSTM.
