@@ -1,0 +1,155 @@
+runtime:
+  algorithm: ma_td3
+  reward: astraea
+  state: astraea
+  action: astraea
+actions:
+  astraea:
+    action_min: -1.0
+    action_max: 1.0
+    step: 0.025
+environment:
+  type: mininet
+  environment_setup: astraea
+reward:
+  throughput_weight: 0.1
+  latency_weight: 0.02
+  loss_weight: 1.0
+  fairness_weight: 0.25
+  stability_weight: 0.01
+  delay_coefficient: 0.5
+  reward_clip: 0.1
+  latency_cap: 5.0
+bbr_probe:
+  enabled: false
+  interval_s: 5.0
+  duration_s: 0.2
+  factor: 0.5
+  min_rtt_window_s: 5.0
+state_options: {}
+paths:
+  listener: olympus/oc_bridge
+  py: ./venv_training/bin/python
+outputs:
+  root: olympus/models/reps
+  plot_episodes: true
+  run_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps/ma_td3_20260723-234929
+  checkpoints_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps/ma_td3_20260723-234929/checkpoints
+  episodes_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps/ma_td3_20260723-234929/episodes
+  plots_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps/ma_td3_20260723-234929/plots
+  telemetry_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps/ma_td3_20260723-234929/telemetry
+  traces_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps/ma_td3_20260723-234929/episodes
+orchestrator:
+  n_parallel: 8
+  episodes: 1000
+  save_every_episodes: 25
+  learner_port: 6301
+  scan_ms: 20
+  listener_single_flow: true
+  listener_state_pipe: false
+  listener_cc: astraea
+  cport_base: 23000
+algorithms:
+  ma_td3:
+    training:
+      resume_from: null
+      batch_size: 192
+      min_replay: 40000
+      replay_capacity: 4000000
+      gamma: 0.98
+      target_tau: 0.005
+      lr_actor: 5.0e-05
+      lr_critic: 0.001
+      actor_warmup_steps: 0
+      policy_delay: 20
+      model_update_interval_s: 5
+      model_update_steps: 150
+      target_noise_std: 0.05
+      target_noise_clip: 0.1
+      grad_clip: 1.0
+      updates_per_step: 8
+      worker_push_every: 16
+      save_every: 100
+      param_broadcast_every: 50
+      torch_threads: 4
+      torch_interop_threads: 1
+    agent:
+      hidden: 256
+      hidden2: 128
+      actor_norm: batchnorm
+      history_len: 5
+      interval_ms: 30
+      cwnd_min: 10
+      cwnd_max: 10000
+      dead_flow_ms: 500
+      exploration_mode: random_replacement
+      random_exploration_steps: 1500000
+      random_exploration_actors: 5
+      random_epsilon_end: 0.1
+      exploration_allocation_block: 256
+    reward:
+      throughput_weight: 0.1
+      latency_weight: 0.02
+      loss_weight: 1.0
+      fairness_weight: 0.25
+      stability_weight: 0.01
+      delay_coefficient: 0.5
+      reward_clip: 0.1
+      latency_cap: 5.0
+n_parallel: 8
+episodes: 1000
+save_every_episodes: 25
+learner_port: 6301
+scan_ms: 20
+listener_single_flow: true
+listener_state_pipe: false
+listener_cc: astraea
+cport_base: 23000
+training:
+  resume_from: null
+  batch_size: 192
+  min_replay: 40000
+  replay_capacity: 4000000
+  gamma: 0.98
+  target_tau: 0.005
+  lr_actor: 5.0e-05
+  lr_critic: 0.001
+  actor_warmup_steps: 0
+  policy_delay: 20
+  model_update_interval_s: 5
+  model_update_steps: 150
+  target_noise_std: 0.05
+  target_noise_clip: 0.1
+  grad_clip: 1.0
+  updates_per_step: 8
+  worker_push_every: 16
+  save_every: 100
+  param_broadcast_every: 50
+  torch_threads: 4
+  torch_interop_threads: 1
+  checkpoint: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps/ma_td3_20260723-234929/checkpoints/ma_td3_cwnd_model.pt
+  log_path: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps/ma_td3_20260723-234929/telemetry/learner_metrics.csv
+agent:
+  hidden: 256
+  hidden2: 128
+  actor_norm: batchnorm
+  history_len: 5
+  interval_ms: 30
+  cwnd_min: 10
+  cwnd_max: 10000
+  dead_flow_ms: 500
+  exploration_mode: random_replacement
+  random_exploration_steps: 1500000
+  random_exploration_actors: 5
+  random_epsilon_end: 0.1
+  exploration_allocation_block: 256
+action:
+  action_min: -1.0
+  action_max: 1.0
+  step: 0.025
+sweep:
+  flows:
+  - 2
+  - 3
+  - 4
+  - 5

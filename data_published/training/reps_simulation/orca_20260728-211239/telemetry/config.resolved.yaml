@@ -1,0 +1,158 @@
+runtime:
+  algorithm: orca
+  reward: orca
+  state: orca_repo
+  action: cwnd_multiplier
+actions:
+  cwnd_multiplier:
+    action_min: -1.0
+    action_max: 1.0
+    multiplier_min: 0.25
+    multiplier_max: 4.0
+    min_cwnd_change: 1
+environment:
+  type: raynet
+  environment_setup: orca
+experience_collection:
+  enabled: true
+  raynet:
+    environment_setup: orca
+    n_parallel: 24
+    buffer_capacity: 400000
+    batch_fraction: 1.0
+    strata:
+      n_buckets: 20
+      bdp_edges:
+      - 109.2
+      - 240.0
+      - 375.6
+      - 480.0
+      - 720.0
+      - 960.0
+      - 1296.0
+      - 1908.0
+      - 1920.0
+      - 2424.0
+      - 3648.0
+      - 3912.0
+      - 5472.0
+      - 7680.0
+      - 9408.0
+      - 12192.0
+      - 17088.0
+      - 24768.0
+state_options:
+  orca_target_ms: 50.0
+reward:
+  delay_margin_coef: 1.25
+bbr_probe:
+  enabled: false
+  interval_s: 5.0
+  duration_s: 0.2
+  factor: 0.5
+  min_rtt_window_s: 5.0
+paths:
+  listener: olympus/oc_bridge
+  py: ./venv_training/bin/python
+outputs:
+  root: olympus/models/reps_simulation
+  plot_episodes: true
+  run_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps_simulation/orca_20260728-211239
+  checkpoints_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps_simulation/orca_20260728-211239/checkpoints
+  episodes_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps_simulation/orca_20260728-211239/episodes
+  plots_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps_simulation/orca_20260728-211239/plots
+  telemetry_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps_simulation/orca_20260728-211239/telemetry
+  traces_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps_simulation/orca_20260728-211239/episodes
+orchestrator:
+  n_parallel: 24
+  episodes: 1000
+  save_every_episodes: 100
+  learner_port: 6302
+  scan_ms: 20
+  listener_single_flow: true
+  listener_state_pipe: false
+  listener_cc: orca
+  cport_base: 23000
+algorithms:
+  orca:
+    training:
+      resume_from: null
+      batch_size: 8096
+      min_replay: 50000
+      replay_capacity: 400000
+      gamma: 0.995
+      target_tau: 0.001
+      lr_actor: 0.0001
+      lr_critic: 0.001
+      actor_update_every: 2
+      target_noise_std: 0.1
+      target_noise_clip: 0.2
+      grad_clip: 1.0
+      reward_clip: 1.0
+      updates_per_step: 1
+      save_every: 500
+      param_broadcast_every: 20
+      persist_replay_on_stop: true
+    agent:
+      hidden: 256
+      head_hidden: 256
+      rec_dim: 10
+      interval_ms: 20
+      cwnd_min: 4
+      cwnd_max: 10000
+      dead_flow_ms: 500
+      cubic_warmup: true
+      cubic_warmup_max_s: 1.0
+      noise_start: 0.2
+      noise_end: 0.2
+      noise_decay_episodes: 300
+n_parallel: 24
+episodes: 1000
+save_every_episodes: 100
+learner_port: 6302
+scan_ms: 20
+listener_single_flow: true
+listener_state_pipe: false
+listener_cc: orca
+cport_base: 23000
+training:
+  resume_from: null
+  batch_size: 8096
+  min_replay: 50000
+  replay_capacity: 400000
+  gamma: 0.995
+  target_tau: 0.001
+  lr_actor: 0.0001
+  lr_critic: 0.001
+  actor_update_every: 2
+  target_noise_std: 0.1
+  target_noise_clip: 0.2
+  grad_clip: 1.0
+  reward_clip: 1.0
+  updates_per_step: 1
+  save_every: 500
+  param_broadcast_every: 20
+  persist_replay_on_stop: true
+  checkpoint: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps_simulation/orca_20260728-211239/checkpoints/orca_cwnd_model.pt
+  log_path: ${OLYMPUS_SOURCE_ROOT}/olympus/models/reps_simulation/orca_20260728-211239/telemetry/learner_metrics.csv
+agent:
+  hidden: 256
+  head_hidden: 256
+  rec_dim: 10
+  interval_ms: 20
+  cwnd_min: 4
+  cwnd_max: 10000
+  dead_flow_ms: 500
+  cubic_warmup: true
+  cubic_warmup_max_s: 1.0
+  noise_start: 0.2
+  noise_end: 0.2
+  noise_decay_episodes: 300
+action:
+  action_min: -1.0
+  action_max: 1.0
+  multiplier_min: 0.25
+  multiplier_max: 4.0
+  min_cwnd_change: 1
+sweep:
+  flows: 1

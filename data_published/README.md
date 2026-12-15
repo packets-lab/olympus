@@ -1,12 +1,17 @@
 # Published data inventory
 
-This directory bundles the available numeric data from the Olympusv2 upload
-and the working tree. [manifest.csv](manifest.csv) records the source, row
-count and SHA-256 hash of each file. The files are copied byte for byte.
+This directory bundles the available numeric data, run metadata and PDF
+figures from the Olympusv2 upload and working tree. [manifest.csv](manifest.csv)
+records the source and SHA-256 hashes. CSVs and PDFs are copied byte for byte.
+Resolved configurations and run metadata have the original machine-specific
+project path replaced with `${OLYMPUS_SOURCE_ROOT}`. The manifest records both
+the source and sanitized hashes. These sanitized paths are for documentation;
+set paths for your machine before using a configuration.
 
 ## Training metrics
 
-`training/` preserves the uploaded model-run layout. Each `learner_metrics.csv`
+`training/` preserves the uploaded model-run layout. It includes the available
+`config.resolved.yaml` and `run_meta.json` files. Each `learner_metrics.csv`
 is the learner log from one run. It contains optimization and training metrics,
 not the transition replay used to train a model. The `reps/` files include the
 DreamerV3, Orca recreation and Astraea recreation runs listed in the uploaded
@@ -14,6 +19,13 @@ comparison. `sac_crl/` contains the continual SAC service log. Additional
 uploaded simulation and SAC runs are kept under their original names so their
 provenance is clear. A run's inclusion does not establish that it appears in a
 paper figure.
+
+## Original figures
+
+`source_figures/` contains the seven available episode-return PDFs, two
+benchmark figure PDFs and two environment-return PDFs from the upload. These
+are the original outputs and can be inspected alongside the data. They do not
+contain the missing source CSVs as embedded files.
 
 ## Benchmark data
 
@@ -30,6 +42,5 @@ were also absent from the upload. Consequently this bundle cannot reproduce
 the complete comparison figures or episode-return plots. No values were
 inferred from the PDFs.
 
-Checkpoint weights, replay buffers, PDFs, images and resolved configurations
-are not included. The upload's resolved configurations contain machine-specific
-paths. See [weights](../WEIGHTS.md) for the separately distributed models.
+Checkpoint weights, replay buffers and PNG files are not included. See
+[weights](../WEIGHTS.md) for the separately distributed models.

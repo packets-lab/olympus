@@ -1,0 +1,132 @@
+runtime:
+  algorithm: sac
+  reward: proteus
+  state: proteus
+  action: cwnd_multiplier
+actions:
+  cwnd_multiplier:
+    action_min: -1.0
+    action_max: 1.0
+    multiplier_min: 0.8
+    multiplier_max: 1.2
+    min_cwnd_change: 1
+environment:
+  type: mininet
+  environment_setup: proteus_champion
+reward:
+  throughput_reference_bps: 1.0e6
+  throughput_epsilon_bps: 1.0e4
+  rtt_headroom: 0.05
+  delay_weight: 2.0
+  loss_weight: 1.0
+  loss_scale: 100.0
+  stall_goodput_bps: 1.0e4
+  stall_penalty: 1.0
+  reward_clip: 10.0
+continual:
+  enabled: false
+  persist_replay: true
+  replay_save_every_s: 300
+bbr_probe:
+  enabled: false
+state_options: {}
+paths:
+  listener: olympus/oc_bridge
+  py: ./venv_training/bin/python
+outputs:
+  root: olympus/models/proteus_champion
+  run_name: null
+  plot_episodes: true
+  plot_every_n: 1
+  require_state_logs: true
+  run_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/proteus_champion/sac_20260727-212334
+  checkpoints_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/proteus_champion/sac_20260727-212334/checkpoints
+  episodes_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/proteus_champion/sac_20260727-212334/episodes
+  plots_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/proteus_champion/sac_20260727-212334/plots
+  telemetry_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/proteus_champion/sac_20260727-212334/telemetry
+  traces_dir: ${OLYMPUS_SOURCE_ROOT}/olympus/models/proteus_champion/sac_20260727-212334/episodes
+orchestrator:
+  n_parallel: 20
+  episodes: 400
+  save_every_episodes: 100
+  learner_port: 6301
+  scan_ms: 20
+  listener_single_flow: true
+  listener_state_pipe: false
+  listener_cc: astraea
+  cport_base: 23000
+algorithms:
+  sac:
+    training:
+      resume_from: null
+      batch_size: 256
+      seq_len: 32
+      min_replay: 5000
+      replay_capacity: 400000
+      gamma: 0.99
+      target_tau: 0.005
+      lr_actor: 0.0003
+      lr_critic: 0.0003
+      lr_alpha: 0.0003
+      lr_critic_decay_after_steps: 0
+      lr_critic_final: 0.0003
+      autotune_alpha: true
+      alpha_init: 0.2
+      target_entropy: null
+      grad_clip: 5.0
+      updates_per_step: 1
+      save_every: 500
+      param_broadcast_every: 50
+      use_reward_normalizer: true
+    agent:
+      hidden: 128
+      interval_ms: 20
+      cwnd_min: 4
+      cwnd_max: 10000
+      dead_flow_ms: 500
+n_parallel: 20
+episodes: 400
+save_every_episodes: 100
+learner_port: 6301
+scan_ms: 20
+listener_single_flow: true
+listener_state_pipe: false
+listener_cc: astraea
+cport_base: 23000
+training:
+  resume_from: null
+  batch_size: 256
+  seq_len: 32
+  min_replay: 5000
+  replay_capacity: 400000
+  gamma: 0.99
+  target_tau: 0.005
+  lr_actor: 0.0003
+  lr_critic: 0.0003
+  lr_alpha: 0.0003
+  lr_critic_decay_after_steps: 0
+  lr_critic_final: 0.0003
+  autotune_alpha: true
+  alpha_init: 0.2
+  target_entropy: null
+  grad_clip: 5.0
+  updates_per_step: 1
+  save_every: 500
+  param_broadcast_every: 50
+  use_reward_normalizer: true
+  checkpoint: ${OLYMPUS_SOURCE_ROOT}/olympus/models/proteus_champion/sac_20260727-212334/checkpoints/sac_cwnd_model.pt
+  log_path: ${OLYMPUS_SOURCE_ROOT}/olympus/models/proteus_champion/sac_20260727-212334/telemetry/learner_metrics.csv
+agent:
+  hidden: 128
+  interval_ms: 20
+  cwnd_min: 4
+  cwnd_max: 10000
+  dead_flow_ms: 500
+action:
+  action_min: -1.0
+  action_max: 1.0
+  multiplier_min: 0.8
+  multiplier_max: 1.2
+  min_cwnd_change: 1
+sweep:
+  flows: 1

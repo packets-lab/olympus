@@ -1,0 +1,12 @@
+{
+  "run_name": "dreamer_v3_20260724-233950",
+  "created_at": "2026-07-24 23:39:50 +0100",
+  "algorithm": "dreamer_v3",
+  "reward": "dreamer",
+  "state": "dreamer",
+  "action": "cwnd_multiplier",
+  "environment": "dreamer",
+  "source_config": "${OLYMPUS_SOURCE_ROOT}/olympus/dreamer.yaml",
+  "run_dir": "${OLYMPUS_SOURCE_ROOT}/olympus/models/olympus/dreamer_v3_20260724-233950",
+  "resume_from": null
+}
