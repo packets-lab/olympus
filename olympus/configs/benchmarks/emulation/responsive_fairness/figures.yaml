@@ -5,6 +5,5 @@ figures:
       - cubic
       - bbr3
       - bbr1
-      - astraea
-      - frcc
+          - frcc
       - ma_dreamer_general

@@ -27,9 +27,7 @@ olympus/models/ma_dreamer_general/
 
 Some registrations also refer to a versioned preset under `olympus/`.
 Keep the neighboring resolved configuration for direct evaluation and for
-recovering model-specific parameters. The original Astraea baseline uses
-a separate TensorFlow bundle under `astraea/models/py/`. Original Orca
-requires an external installation as described in the [baseline guide](benchmarks/REFERENCE.md).
+recovering model-specific parameters. Original Orca requires an external installation as described in the [baseline guide](benchmarks/REFERENCE.md).
 
 ## Check a local installation
 

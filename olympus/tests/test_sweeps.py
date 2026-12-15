@@ -39,7 +39,7 @@ class SweepConfigTest(unittest.TestCase):
         entries = registry['approaches']
         self.assertTrue(set(registry['profiles']['sweep']) <= {item['data_folder'] for item in entries})
         self.assertEqual(set(registry['profiles']['sweep']),
-                         {'ma_dreamer_general', 'cubic', 'bbr3', 'astraea'})
+                         {'ma_dreamer_general', 'cubic', 'bbr3'})
         self.assertEqual(run_all._approaches(['cubic']), ['cubic'])
 
     def test_responsiveness_prefers_configured_approach_colors(self):
@@ -125,7 +125,7 @@ class SweepConfigTest(unittest.TestCase):
                 mock.patch.object(run_all, '_print'), \
                 mock.patch.object(run_all, 'LOG_DIR', Path(tmp)):
             self.assertEqual(
-                run_all.main(['--dry-run', '--approach', 'astraea', *flags]), 0)
+                run_all.main(['--dry-run', '--approach', 'cubic', *flags]), 0)
         return seen
 
     def test_run_all_defaults_to_stochastic_configs(self):
@@ -304,7 +304,7 @@ class SweepConfigTest(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             self.assertEqual(common.run(
                 str(BENCHMARKS / 'intra' / 'five_flow' / 'config_stochastic.yaml'),
-                'five_flow', lambda _: 0, ['--dry-run', '--approach', 'astraea']), 0)
+                'five_flow', lambda _: 0, ['--dry-run', '--approach', 'cubic']), 0)
         self.assertIn('4 trials at once, 5 flows each (20 flows live)', out.getvalue())
 
     def test_inter_five_flow_suites_sweep_the_shortest_rtt(self):

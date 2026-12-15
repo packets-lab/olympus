@@ -2,7 +2,7 @@
 
 `./build.sh` is the only build entry point. This document explains what it
 builds, the two prerequisites it cannot install for you (a patched kernel and
-two Python interpreters), and how to read its output when something is missing.
+a Python interpreter), and how to read its output when something is missing.
 
 ```bash
 ./build.sh                    # every stage this machine needs
@@ -100,30 +100,25 @@ install `texlive-latex-extra`, `texlive-fonts-recommended`, `cm-super` for TeX s
 | Venv | Interpreter | Stack | Requirements |
 | --- | --- | --- | --- |
 | `venv_training` | python3.8 | PyTorch — all Olympus training, benchmarks, deployments | [`olympus/requirements.txt`](olympus/requirements.txt) |
-| `astraea/venv_astraea` | python3.11 | TensorFlow — the released Astraea agent used as a baseline | [`requirements.txt`](requirements.txt) |
 
-`build.sh` checks for both interpreters and stops with an explicit message if
-one is absent; it never tries to install them, because python3.8 is not
+`build.sh` checks for Python 3.8 and stops with an explicit message if
+it is absent. It never tries to install it, because python3.8 is not
 packaged on current distributions and is normally a deadsnakes or pyenv build.
-Point it elsewhere with `TRAINING_PYTHON_BIN` / `ASTRAEA_PYTHON_BIN`.
+Point it elsewhere with `TRAINING_PYTHON_BIN`.
 
-The `tcp_sockopt` extension is compiled separately into each venv, against that
-venv's headers. `build.sh` wipes `build/` between the two so a stale object
-tree from the other interpreter cannot be reinstalled with the wrong ABI.
+The `tcp_sockopt` extension is compiled into the training environment against its headers.
 
 ## 3. What each stage does
 
 ### `system`
 
-Checks both interpreters, then installs any missing apt packages:
+Checks the training interpreter, then installs any missing apt packages:
 `build-essential`, `ethtool`, `iperf3`, `mininet`. On a non-apt host it warns
 and lists what to install by hand.
 
 ### `venvs`
 
-Recreates `astraea/venv_astraea` and `venv_training` from scratch (pass
-`--reuse-venvs` to keep the existing ones and only refresh packages), then
-builds and installs `tcp_sockopt` into both.
+Recreates `venv_training`, installs the training dependencies and builds `tcp_sockopt`. Pass `--reuse-venvs` to refresh an existing environment.
 
 ### `native`
 
@@ -132,7 +127,7 @@ Three C binaries:
 | Binary | Built from | Used by |
 | --- | --- | --- |
 | `olympus/oc_bridge` | `olympus/oc_bridge.c` (via `olympus/build_listener.sh`) | the orchestrator, once per flow — `paths.listener` in `olympus/configs/training/config.yaml` |
-| `astraea_listener` | `astraea_listener.c` | the deployments and `kind: astraea` benchmark approaches |
+| `astraea_listener` | `astraea_listener.c` | the deployment services |
 | `oc_listener` | `oc_listener.c` | legacy option-critic entry points |
 
 `oc_bridge` **must be compiled on the machine that runs it**. A binary built
@@ -204,25 +199,7 @@ machine you did not build yourself.
 | `[MISS] olympus imports (registry)` | a Python dependency is missing from `venv_training` | `./build.sh venvs` and read the pip output |
 | `[skip] raynet simulator` | simulator not built — expected unless you use the `raynet` environment | `./build.sh --with-sim sim` |
 
-## 5. The Astraea baseline by hand
-
-The `astraea` venv also runs the released TensorFlow agent directly, outside
-the Olympus orchestrator, through the standalone listener:
-
-```bash
-sudo -E env ASTRAEA_PYTHON="$(pwd)/astraea/venv_astraea/bin/python" \
-  ./astraea_listener \
-    --mode mininet --cc-name astraea \
-    --script "$(pwd)/astraea_service.py" \
-    --config "$(pwd)/astraea/astraea.json" \
-    --model  "$(pwd)/astraea/models/py" \
-    --scan-ms 10
-```
-
-Inside the benchmark harness the same agent is a `kind: astraea` approach and
-the listener is started for you — see [benchmarks/README.md](benchmarks/README.md).
-
-## 6. After building
+## 5. After building
 
 [QUICKSTART.md](QUICKSTART.md) covers training and the benchmark suites. The
 unit tests need none of the host prerequisites and are a good first smoke test:

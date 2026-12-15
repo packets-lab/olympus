@@ -19,7 +19,6 @@ benchmark:
   # Receiver goodput sampling interval (iperf3 -i) — measurement only.
   # The agent decision cadence (MTP) is interval_ms in each approach's
   # training config (olympus/configs/training/orca.yaml, olympus/configs/training/astraea.yaml) and, for the
-  # paper Astraea baseline, astraea_service.py — not set here.
   measure_interval_s: 1.0
   n_parallel: 5
   kernel_cport_base: 55000

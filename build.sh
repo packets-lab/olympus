@@ -9,8 +9,7 @@
 # Stages, in dependency order:
 #
 #   system   apt packages (mininet, iperf3, build tools) + interpreter check
-#   venvs    astraea/venv_astraea (py3.11 + TensorFlow) and venv_training
-#            (py3.8 + PyTorch), plus the tcp_sockopt C extension in both
+#   venvs    venv_training (Python 3.8 and PyTorch), plus tcp_sockopt
 #   native   olympus/oc_bridge, astraea_listener, oc_listener
 #   kernel   kernel/tcp-astraea/tcp_astraea.ko and kernel/mutant/mutant.ko
 #   sim      RayNet / OMNeT++ simulation backend (opt-in, ~1 h)
@@ -29,9 +28,7 @@ cd "$ROOT"
 ALL_STAGES=(system venvs native kernel sim verify)
 DEFAULT_STAGES=(system venvs native kernel sim verify)
 
-ASTRAEA_VENV="$ROOT/astraea/venv_astraea"
 TRAINING_VENV="$ROOT/venv_training"
-ASTRAEA_PYTHON="${ASTRAEA_PYTHON_BIN:-python3.11}"
 TRAINING_PYTHON="${TRAINING_PYTHON_BIN:-python3.8}"
 
 SIM_DIR="$ROOT/olympus/environments/raynet/sim"
@@ -85,7 +82,6 @@ Options:
   --help, -h         this message
 
 Environment:
-  ASTRAEA_PYTHON_BIN   interpreter for the astraea venv   (default python3.11)
   TRAINING_PYTHON_BIN  interpreter for the training venv  (default python3.8)
   KDIR                 kernel build tree for the modules
                        (default /lib/modules/$(uname -r)/build)
@@ -99,7 +95,7 @@ list_stages() {
 stage    builds                                        artifacts
 ------   -------------------------------------------   ---------------------------------
 system   apt packages, interpreter check               mininet, iperf3, build-essential
-venvs    both virtualenvs + tcp_sockopt extension      venv_training/, astraea/venv_astraea/
+venvs    training environment + tcp_sockopt           venv_training/
 native   flow listeners / bridge                       olympus/oc_bridge, astraea_listener,
                                                        oc_listener
 kernel   out-of-tree congestion-control modules        kernel/tcp-astraea/tcp_astraea.ko,
@@ -191,12 +187,11 @@ stage_system() {
     log "system packages"
 
     local interp
-    for interp in "$ASTRAEA_PYTHON" "$TRAINING_PYTHON"; do
+    for interp in "$TRAINING_PYTHON"; do
         command -v "$interp" >/dev/null 2>&1 || die \
 "$interp not found. Install it (deadsnakes/pyenv) or point
-       ASTRAEA_PYTHON_BIN / TRAINING_PYTHON_BIN at an existing interpreter."
+       TRAINING_PYTHON_BIN at an existing interpreter."
     done
-    info "astraea interpreter : $(command -v "$ASTRAEA_PYTHON") ($("$ASTRAEA_PYTHON" -V 2>&1))"
     info "training interpreter: $(command -v "$TRAINING_PYTHON") ($("$TRAINING_PYTHON" -V 2>&1))"
 
     if ! command -v apt-get >/dev/null 2>&1 || ! command -v dpkg-query >/dev/null 2>&1; then
@@ -257,9 +252,6 @@ build_venv() {
 }
 
 stage_venvs() {
-    log "astraea venv ($ASTRAEA_PYTHON + TensorFlow)"
-    build_venv "$ASTRAEA_VENV" "$ASTRAEA_PYTHON" "$ROOT/requirements.txt" "astraea venv"
-
     log "training venv ($TRAINING_PYTHON + PyTorch)"
     build_venv "$TRAINING_VENV" "$TRAINING_PYTHON" "$ROOT/olympus/requirements.txt" \
         "training venv"
@@ -276,7 +268,7 @@ stage_native() {
     # episodes then run agentless.
     run_as_install_user "$ROOT/olympus/build_listener.sh"
 
-    # Standalone listener used by the deployments and by `kind: astraea`
+    # Socket listener used by the deployment services
     # benchmark approaches.
     run_as_install_user cc -O2 -Wall -Wextra -o "$ROOT/astraea_listener" \
         "$ROOT/astraea_listener.c"
@@ -425,9 +417,7 @@ stage_verify() {
     log "verify"
 
     check "venv_training python"            test -x "$TRAINING_VENV/bin/python"
-    check "venv_astraea python"             test -x "$ASTRAEA_VENV/bin/python"
     check "tcp_sockopt in venv_training"    "$TRAINING_VENV/bin/python" -c 'import tcp_sockopt'
-    check "tcp_sockopt in venv_astraea"     "$ASTRAEA_VENV/bin/python" -c 'import tcp_sockopt'
     check "olympus imports (registry)"      "$TRAINING_VENV/bin/python" -c \
         'from olympus.common import registry; registry.reward_module("sage")'
     check "olympus/oc_bridge"               test -x "$ROOT/olympus/oc_bridge"
@@ -463,7 +453,6 @@ done
 
 log "done"
 info "training venv: $TRAINING_VENV"
-info "astraea venv : $ASTRAEA_VENV"
 if ((${#WARNINGS[@]})); then
     printf '\n%d warning(s):\n' "${#WARNINGS[@]}"
     printf '  - %s\n' "${WARNINGS[@]}"

@@ -61,8 +61,7 @@ sage, astraea, …), or override `color`/`marker` directly; the legend uses
 
 ## External runtimes
 
-The Astraea paper baseline requires the patched `astraea` kernel CC plus the
-local `astraea_listener`. The original Orca baseline requires a built Orca
+The original Orca baseline requires a built Orca
 checkout containing `sender.sh`, `receiver.sh`, and
 `rl-module/{orca-server-mahimahi,clientThr}`. Set `ORCA_INSTALL_DIR` or add an
 `orca.install_dir` override in the suite's `config.yaml` if it is not installed

@@ -11,7 +11,6 @@ plot_approaches:
   - ma_dreamer_general
   - cubic
   - bbr3
-  - astraea
 
 benchmark:
   bandwidth_mbps: 100

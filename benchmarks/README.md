@@ -25,7 +25,7 @@ For a live comparison, [build the backend](../BUILD.md),
 
 ```bash
 sudo -E ./venv_training/bin/python -m benchmarks --profile sweep \
-  --experiment intra-rtt --approach ma_dreamer_general --approach astraea
+  --experiment intra-rtt --approach ma_dreamer_general --approach cubic
 ```
 
 The sweep samples actions by default. Use `--deterministic` for mean actions.

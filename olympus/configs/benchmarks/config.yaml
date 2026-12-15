@@ -1,7 +1,6 @@
 # Shared controller registry. Profiles select defaults from the same entries.
 latest_model_plots: true
-latest_model_baselines:
-- astraea
+latest_model_baselines: [cubic]
 per_model_plots: true
 rtt_underutilization_fraction: 0.9
 approaches:
@@ -28,18 +27,6 @@ approaches:
   plot_label: BBRv3
   protocol: bbr3
   color: '#FF9500'
-- data_folder: astraea
-  kind: astraea
-  plot_label: Astraea (released)
-  protocol: astraea
-  color: '#00B945'
-  astraea:
-    binary: astraea_listener
-    script: astraea_service.py
-    config: astraea/astraea.json
-    model: astraea/models/py
-    python_fallbacks:
-    - astraea/venv_astraea/bin/python
 - data_folder: bbr1
   kind: kernel
   kernel_cc: bbr1
@@ -97,10 +84,8 @@ profiles:
   sweep:
   - cubic
   - bbr3
-  - astraea
   - ma_dreamer_general
   reference:
-  - astraea
   - astraea-olympus
   - orca-paper
   - orca-olympus
@@ -110,7 +95,6 @@ profiles:
   - bbr3
   - bbr1
   - frcc
-  - astraea
   - ma_dreamer_general
   - astraea-olympus
   - orca-olympus
@@ -122,7 +106,6 @@ specific_plots:
 - bbr3
 - bbr1
 - frcc
-- astraea
 - ma_dreamer_general
 - astraea-olympus
 - orca-olympus

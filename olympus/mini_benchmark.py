@@ -183,7 +183,7 @@ def suite_configs(training, config_path, checkpoint, episode, unit='episode'):
     with registry.open() as handle:
         available = yaml.safe_load(handle)['approaches']
     baselines = []
-    for name in ('cubic', 'astraea', 'bbr3'):
+    for name in ('cubic', 'bbr3'):
         baseline = next(a for a in available
                         if (a.get('data_folder') or a.get('name')) == name)
         baselines.append(dict(copy.deepcopy(baseline), enabled=True))

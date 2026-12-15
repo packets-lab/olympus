@@ -1,8 +1,7 @@
 """MA-TD3 networks and reward/global-state math for the Astraea recreation.
 
 Follows "Astraea: Towards Fair and Efficient Learning-based Congestion
-Control" (EuroSys '24) and the released inference agent
-(``astraea/agent/agent.py`` in this repo):
+Control" (EuroSys '24) and its released inference agent:
 
 * Actor — deterministic policy on the flow's stacked local state (the last
   ``w`` MTP observations, ``rec_dim`` in the original code), 3-layer MLP
@@ -217,7 +216,7 @@ class Actor(nn.Module):
 
 class SingleCritic(nn.Module):
     """Q([stacked local ++ global], a) — original layout: the action joins
-    after the first dense layer (Critic.build in astraea/agent/agent.py)."""
+    after the first dense layer (Critic.build in the released agent)."""
 
     def __init__(self, input_dim: int, h1: int = 256, h2: int = 128):
         super().__init__()

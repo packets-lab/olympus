@@ -1,7 +1,6 @@
 # Architecture diagrams
 
-The LaTeX sources cover the system overview, socket and flow handoffs, the
-Astraea service and RayNet. Build a PDF from this directory with a LaTeX
+The LaTeX sources cover the system overview, socket and flow handoffs, and RayNet. Build a PDF from this directory with a LaTeX
 installation that includes standalone, TikZ and the required fonts.
 
 ```bash
