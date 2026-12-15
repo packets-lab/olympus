@@ -60,9 +60,9 @@ def prepare_service_config(cfg: dict, source_checkpoint: str,
     if str(runtime.get('algorithm', '')) != 'sac':
         raise ValueError('continual deployment requires runtime.algorithm: sac')
     reward_name = str(runtime.get('reward', ''))
-    if reward_name != 'proteus':
+    if reward_name != 'continual_learning':
         raise ValueError(
-            'continual deployment requires runtime.reward: proteus')
+            'continual deployment requires runtime.reward: continual_learning')
 
     state_dir = os.path.abspath(state_dir)
     os.makedirs(state_dir, exist_ok=True)
@@ -210,7 +210,7 @@ def _listener_environment(cfg, config_path, checkpoint, manager_addr,
         'SAO_MANAGER_ADDR': manager_addr,
         'SAO_MANAGER_KEY': manager_key,
         'SAO_ALGORITHM': 'sac',
-        'SAO_REWARD': 'proteus',
+        'SAO_REWARD': 'continual_learning',
         'SAO_STATE': str(runtime.get('state', 'min_rtt')),
         'SAO_ACTION_NAME': action_name,
         'SAO_ACTION_CONFIG': json.dumps(action_options),

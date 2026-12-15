@@ -2,8 +2,8 @@
 
 This service controls live flows with recurrent SAC while a central learner
 updates the policy from collected transitions. Workers periodically pull new
-parameters. The required configuration selects `sac`, the `proteus` reward and
-`astraea` state. Proteus uses sender-observed goodput, RTT and loss.
+parameters. The required configuration selects `sac`, the `continual_learning` reward and
+`astraea` state. Continual learning uses sender-observed goodput, RTT and loss.
 
 Start with a trusted SAC checkpoint and matching configuration.
 

@@ -1,4 +1,4 @@
-# Proteus: recurrent SAC with the Proteus state and network-utility reward.
+# Continual learning: recurrent SAC with Astraea observations and a network-utility reward.
 #
 # Train:
 #   sudo mn -c
@@ -7,7 +7,7 @@
 
 runtime:
   algorithm: sac
-  reward: proteus
+  reward: continual_learning
   state: astraea
   action: cwnd_multiplier
 
@@ -21,7 +21,7 @@ actions:
 
 environment:
   type: mininet
-  environment_setup: proteus
+  environment_setup: continual_learning
 
 reward:
   throughput_reference_bps: 1.0e6
@@ -44,7 +44,7 @@ paths:
   py: ./venv_training/bin/python
 
 outputs:
-  root: olympus/models/proteus
+  root: olympus/models/continual_learning
   run_name:
   plot_episodes: true
   plot_every_n: 1

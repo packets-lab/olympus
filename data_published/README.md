@@ -17,8 +17,8 @@ is the learner log from one run. It contains optimization and training metrics,
 not the transition replay used to train a model. The `reps/` files include the
 DreamerV3, Orca recreation and Astraea recreation runs listed in the uploaded
 comparison. `sac_crl/` contains the continual SAC service log. Additional
-uploaded simulation and SAC runs are kept under their original names so their
-provenance is clear. A run's inclusion does not establish that it appears in a
+uploaded simulation and SAC runs retain their run IDs. Their original source
+paths are recorded in the manifest. A run's inclusion does not establish that it appears in a
 paper figure.
 
 ## Original figures

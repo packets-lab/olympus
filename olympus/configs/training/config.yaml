@@ -70,8 +70,8 @@ environment:
 
 reward:
   delay_margin_coef: 1.25
-  # proteus: sender-observable, ground-truth-free utility terms.
-  # Select with `runtime.reward: proteus`. Throughput values are
+  # continual_learning: sender-observable, ground-truth-free utility terms.
+  # Select with `runtime.reward: continual_learning`. Throughput values are
   # bits/s; RTT is compared with the connection's observed minimum RTT.
   throughput_reference_bps: 1.0e6
   throughput_epsilon_bps: 1.0e4

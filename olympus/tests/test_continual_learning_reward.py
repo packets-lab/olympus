@@ -1,10 +1,10 @@
 import math
 import unittest
 
-from olympus.rewards.proteus import RewardCalc
+from olympus.rewards.continual_learning import RewardCalc
 
 
-class ProteusRewardTest(unittest.TestCase):
+class ContinualLearningRewardTest(unittest.TestCase):
     @staticmethod
     def _info(throughput_bytes_s=1_000_000.0, rtt_us=20_000.0,
               min_rtt_us=20_000.0, **extra):

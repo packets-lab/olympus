@@ -11,29 +11,29 @@ from olympus.common.state_plugins import load_state_module
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-class ProteusEnvironmentTest(unittest.TestCase):
+class ContinualLearningEnvironmentTest(unittest.TestCase):
     def _load_environment(self, backend):
-        path = os.path.join(_ROOT, '..', 'olympus', 'configs', 'environments', backend, 'proteus.yaml')
+        path = os.path.join(_ROOT, '..', 'olympus', 'configs', 'environments', backend, 'continual_learning.yaml')
         with open(path) as stream:
             return yaml.safe_load(stream)
 
-    def test_training_preset_selects_proteus_for_500_episodes(self):
+    def test_training_preset_selects_continual_learning_for_500_episodes(self):
         with open(os.path.join(_ROOT, '..', 'olympus', 'configs', 'training', 'paper_models', 'continual_sac.yaml')) as stream:
             cfg = yaml.safe_load(stream)
 
         self.assertEqual(cfg['runtime'], {
             'algorithm': 'sac',
-            'reward': 'proteus',
+            'reward': 'continual_learning',
             'state': 'astraea',
             'action': 'cwnd_multiplier',
         })
         self.assertEqual(cfg['environment'], {
             'type': 'mininet',
-            'environment_setup': 'proteus',
+            'environment_setup': 'continual_learning',
         })
         self.assertEqual(cfg['orchestrator']['episodes'], 500)
-        self.assertEqual(reward_module('proteus').__name__,
-                         'olympus.rewards.proteus')
+        self.assertEqual(reward_module('continual_learning').__name__,
+                         'olympus.rewards.continual_learning')
         self.assertEqual(load_state_module('sac', 'astraea').STATE_DIM, 10)
 
         orchestrator._activate_runtime_blocks(cfg)
@@ -58,17 +58,17 @@ class ProteusEnvironmentTest(unittest.TestCase):
     def test_named_mininet_environment_expands_to_all_combinations(self):
         cfg = {'environment': {
             'type': 'mininet',
-            'environment_setup': 'proteus',
+            'environment_setup': 'continual_learning',
         }}
         env, meta = orchestrator._load_environment_definition(cfg)
         pool = orchestrator._build_sweep_pool(env['sweep'], meta)
 
-        self.assertEqual(meta['name'], 'proteus')
+        self.assertEqual(meta['name'], 'continual_learning')
         self.assertEqual(len(pool), 11 * 11 * 6)
         self.assertEqual({episode['bdp_mult'] for episode in pool},
                          {0.5, 1.0, 2.0, 3.0, 6.0, 12.0})
 
-    def test_raynet_exposes_every_proteus_state_measurement(self):
+    def test_raynet_exposes_every_continual_learning_state_measurement(self):
         fields = self._load_environment('raynet')['sweep'][
             'observation_fields']
         names = {field['name'] for field in fields}

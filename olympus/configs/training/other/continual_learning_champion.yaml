@@ -1,9 +1,9 @@
-# Proteus champion policy: recurrent SAC trained on the restricted sweep that
+# Continual learning champion policy: recurrent SAC trained on the restricted sweep that
 # holds out the continual-learning exhibition's target regime.
 #
 # This is olympus/configs/training/paper_models/continual_sac.yaml with three deliberate differences:
-#   1. environment_setup: proteus_champion (100 Mbps / 100 ms / 0.5x BDP held out)
-#   2. outputs.root:      olympus/models/proteus_champion
+#   1. environment_setup: continual_learning_champion (100 Mbps / 100 ms / 0.5x BDP held out)
+#   2. outputs.root:      olympus/models/continual_learning_champion
 #   3. continual.persist_replay: true, so the champion's replay buffer survives
 #      as sac_replay.pkl next to the checkpoint and can warm-start the CRL
 #      service instead of making it stall on min_replay.
@@ -13,11 +13,11 @@
 # or directly:
 #   sudo mn -c
 #   sudo -E ./venv_training/bin/python olympus/train.py \
-#     --config olympus/configs/training/other/proteus_champion.yaml
+#     --config olympus/configs/training/other/continual_learning_champion.yaml
 
 runtime:
   algorithm: sac
-  reward: proteus
+  reward: continual_learning
   state: astraea
   action: cwnd_multiplier
 
@@ -31,7 +31,7 @@ actions:
 
 environment:
   type: mininet
-  environment_setup: proteus_champion
+  environment_setup: continual_learning_champion
 
 reward:
   throughput_reference_bps: 1.0e6
@@ -61,7 +61,7 @@ paths:
   py: ./venv_training/bin/python
 
 outputs:
-  root: olympus/models/proteus_champion
+  root: olympus/models/continual_learning_champion
   run_name:
   plot_episodes: true
   plot_every_n: 1

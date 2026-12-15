@@ -1,4 +1,4 @@
-"""Proteus: a ground-truth-free network-utility reward for continual RL.
+"""Continual learning: a ground-truth-free network-utility reward for continual RL.
 
 This plugin keeps Dreamer's per-flow reward interface and its use of the raw
 connection minimum RTT, but deliberately does not read the configured link

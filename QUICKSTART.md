@@ -18,7 +18,7 @@ dedicated machine and run one training, evaluation or deployment job at a time.
 | [unify.yaml](olympus/configs/training/other/unify.yaml) | DreamerV3 | Mixed collection | 4,000 |
 | [unify_testing.yaml](olympus/configs/training/other/unify_testing.yaml) | DreamerV3 | Mixed collection | 4,000 |
 | [continual_sac.yaml](olympus/configs/training/paper_models/continual_sac.yaml) | SAC | Mininet | 500 |
-| [proteus_champion.yaml](olympus/configs/training/other/proteus_champion.yaml) | SAC | Mininet with a held-out deployment regime | 400 |
+| [continual_learning_champion.yaml](olympus/configs/training/other/continual_learning_champion.yaml) | SAC | Mininet with a held-out deployment regime | 400 |
 
 The [training inventory](olympus/configs/training/README.md) distinguishes the
 uploaded IFIP comparison from additional Olympus presets.

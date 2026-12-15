@@ -1,6 +1,6 @@
-name: proteus
+name: continual_learning
 description: >
-  Proteus single-flow SAC training environment. Each episode uses a static
+  Continual learning single-flow SAC training environment. Each episode uses a static
   bottleneck sampled without replacement from the shuffled 1, 10, 20, ...,
   100 grid for Mbps bandwidth and ms RTT, with six BDP-scaled queue depths.
 shuffle: true

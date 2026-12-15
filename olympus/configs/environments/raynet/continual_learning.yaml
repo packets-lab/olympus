@@ -1,6 +1,6 @@
-name: proteus
+name: continual_learning
 description: >
-  RayNet twin of the Proteus Mininet environment: static single-flow episodes
+  RayNet twin of the Continual learning Mininet environment: static single-flow episodes
   over the same 1, 10, 20, ..., 100 Mbps and ms RTT grid, with BDP-scaled
   queue depths.
 shuffle: true

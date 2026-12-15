@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Train the Proteus champion (seed) policy for the continual-learning
+# Train the Continual learning champion (seed) policy for the continual-learning
 # exhibition.
 #
-# The champion is a recurrent SAC agent trained on olympus/configs/training/other/proteus_champion.yaml,
+# The champion is a recurrent SAC agent trained on olympus/configs/training/other/continual_learning_champion.yaml,
 # whose sweep deliberately excludes the exhibition's deployment regime
 # (100 Mbps / 100 ms / 0.5x BDP). Its final checkpoint becomes both the CRL
 # service's seed model and its frozen distillation teacher, and its saved
@@ -17,7 +17,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$HERE/.." && pwd)"
 
-CONFIG="$HERE/proteus_champion.yaml"
+CONFIG="$HERE/configs/training/other/continual_learning_champion.yaml"
 PY="$REPO_ROOT/venv_training/bin/python"
 LISTENER="$HERE/oc_bridge"
 
@@ -48,5 +48,5 @@ if [[ -n "${EPISODES:-}" ]]; then
 fi
 
 echo "[champion] config=$CONFIG"
-echo "[champion] outputs=$HERE/models/proteus_champion"
+echo "[champion] outputs=$HERE/models/continual_learning_champion"
 exec "$PY" "$HERE/train.py" "${ARGS[@]}"

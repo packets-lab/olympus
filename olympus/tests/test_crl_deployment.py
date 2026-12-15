@@ -26,7 +26,7 @@ def _config():
     return {
         'runtime': {
             'algorithm': 'sac',
-            'reward': 'proteus',
+            'reward': 'continual_learning',
             'state': 'astraea',
             'action': 'cwnd_multiplier',
         },
@@ -83,7 +83,7 @@ class ServiceConfigTest(unittest.TestCase):
             with open(resolved) as handle:
                 written = yaml.safe_load(handle)
             self.assertEqual(written['runtime']['reward'],
-                             'proteus')
+                             'continual_learning')
 
     def test_prepare_rejects_non_sac_or_ground_truth_reward(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -115,7 +115,7 @@ class ServiceConfigTest(unittest.TestCase):
         self.assertEqual(env['SAO_DETERMINISTIC'], '0')
         self.assertEqual(env['SAO_WEIGHT_PULL_EVERY'], '25')
         self.assertEqual(env['OC_PUSH_EVERY'], '8')
-        self.assertEqual(env['SAO_REWARD'], 'proteus')
+        self.assertEqual(env['SAO_REWARD'], 'continual_learning')
 
 
 class WorkerAdapterTest(unittest.TestCase):

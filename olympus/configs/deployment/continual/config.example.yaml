@@ -1,6 +1,6 @@
 runtime:
   algorithm: sac
-  reward: proteus
+  reward: continual_learning
   state: astraea
   action: cwnd_multiplier
 
