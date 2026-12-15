@@ -1,22 +1,18 @@
 # Olympus
 
-**A framework for training and evaluating learned TCP congestion controllers**
+Olympus trains and evaluates learned TCP congestion controllers. It connects a
+learner to per-flow workers running in Mininet or the RayNet simulator. Workers
+read network measurements and apply congestion-window actions. The learner
+updates the policy from their experience.
 
-Olympus connects reinforcement learning policies to Linux TCP flows in Mininet
-and to simulated flows in RayNet. A worker reads one flow's measurements,
-constructs its observation and selects a congestion window. A learner trains
-on the resulting transitions and distributes updated parameters to the workers.
+The repository includes training, benchmarks, deployment services and application
+workloads. Trained checkpoints will be available separately through Figshare.
+See [weights](WEIGHTS.md) for the expected files.
 
-This repository packages Olympus for IEEE INFOCOM 2027. It includes the simulator and emulation interfaces, training presets,
-benchmark definitions, deployment services and application workloads.
-[Trained weights](WEIGHTS.md) are distributed separately.
+## Get started
 
-## Try Olympus on a CPU
-
-From the repository root on Linux x86-64, use Python 3.8 with development
-headers, venv support, Make and a C compiler. This reproduces the training
-stack in an isolated environment. The Python Mininet package is needed for
-imports. The tests use synthetic observations and temporary files.
+On Linux x86-64, install Python 3.8 with development headers, venv support,
+Make and a C compiler. Run the following from the repository root.
 
 ```bash
 python3.8 -m venv venv_training
@@ -27,73 +23,34 @@ python -m pip install -r olympus/requirements.txt .
 make smoke
 ```
 
-A successful smoke test ends with `OK`. It runs two small MA-Dreamer updates,
-checks finite parameters, exercises the RayNet adapter with a test client,
-resolves the training and evaluation configurations, and renders a PDF from
-synthetic measurements. No trained weights, GPU, root privileges, simulator
-build or custom kernel are needed.
+The smoke test uses synthetic data. It needs no checkpoint, GPU, root access,
+patched kernel or simulator build. Run `make check` for the full unit suite
+and benchmark dry runs.
 
-```bash
-make check
-```
+## Find your next step
 
-This runs the unit suite and validates all 24 benchmark plans without sending
-traffic. To use an existing environment, set `PYTHON` on the Make command line.
+| Goal | Guide |
+| --- | --- |
+| Build Mininet, the kernel interface or RayNet | [Build guide](BUILD.md) |
+| Train or evaluate a controller | [Experiment guide](QUICKSTART.md) |
+| Install checkpoints | [Weights](WEIGHTS.md) |
+| Compare controllers | [Benchmarks](benchmarks/README.md) |
+| Deploy a policy | [Per-flow](olympus/deployment/README.md), [batch](olympus/deployment_batch/README.md), or [continual SAC](olympus/deployment_crl/README.md) |
+| Measure application performance | [File transfers](workloads/file_transfer/README.md) or [Jellyfin](workloads/jellyfin/README.md) |
+| Extend Olympus | [Algorithms](olympus/algorithms/README.md) and [environments](olympus/environments/README.md) |
 
-## Run benchmarks
+## How it fits together
 
-All benchmark profiles use [one runner](benchmarks/README.md) and
-[one controller registry](benchmarks/config.yaml). List the experiments and
-check a single plan before running on a dedicated test host.
+The training YAML selects an algorithm, state, reward, action and environment.
+The orchestrator starts the learner and workers. Workers collect transitions
+for the learner and receive updated policy parameters. Runs save checkpoints,
+resolved configuration, telemetry and episode PDFs.
 
-```bash
-python -m benchmarks --list
-python -m benchmarks --experiment inter-rtt --approach cubic --dry-run
-```
+The default [MA-Dreamer preset](olympus/config.yaml) uses the Astraea TCP
+observation and action with the SAGE reward. The local model and shared actor
+run per flow. A global world model supports training. Use a checkpoint trained
+with the matching configuration.
 
-## Default controller
-
-[Standard MA-Dreamer](olympus/algorithms/ma_dreamer/README.md) trains one
-global world model on the concatenated flow observations and membership mask.
-The [default preset](olympus/config.yaml) selects Astraea's ten TCP features,
-Astraea's relative congestion-window action, and the SAGE reward. Each worker
-runs the local model and shared policy. The global model is used during training.
-This preset requires a checkpoint trained with the same plugins and settings.
-
-## Choose an experiment
-
-| Goal | Start here | What you need |
-| --- | --- | --- |
-| Train an agent in simulation | [RayNet setup](BUILD.md#sim-optional) and [simulation recipe](QUICKSTART.md#simulation) | Git submodules, OMNeT++, INET and a Python 3.12 simulator environment |
-| Control real TCP flows in emulation | [Build guide](BUILD.md) and [training recipe](QUICKSTART.md#mininet) | Dedicated Linux host, patched TCP stack, Mininet, iperf3 and root |
-| Evaluate a checkpoint | [Weights and configuration](WEIGHTS.md) and [evaluation](QUICKSTART.md#evaluate-a-checkpoint) | A matching model and configuration, plus the selected backend |
-| Compare controllers | [Benchmark guide](QUICKSTART.md#compare-controllers) | The selected baselines, network backend and any required weights |
-| Deploy on a test host | [Per-flow](olympus/deployment/README.md), [batched](olympus/deployment_batch/README.md) or [continual](olympus/deployment_crl/README.md) | Patched kernel, listener, compatible model and controlled traffic |
-| Measure application performance | [File transfers](workloads/file_transfer/README.md) and [Jellyfin playback](workloads/jellyfin/README.md) | Your own endpoints and separate workload dependencies |
-
-## How Olympus fits together
-
-```text
-training YAML ──► orchestrator ──► Mininet + socket bridge  or  RayNet
-                       │                       │
-                       │                per-flow workers
-                       │                │              ▲
-                       ▼                ▼              │
-                    learner ◄──── transitions     policy weights
-                       │                               ▲
-                       ├───────────────────────────────┘
-                       └──► checkpoints, telemetry and episode PDFs
-```
-
-The [algorithm packages](olympus/algorithms/README.md) implement TD3, MBPO-TD3,
-SAC, recurrent PPO, DreamerV3, MA-Dreamer, Orca and MA-TD3. The last two
-include Olympus implementations of Orca and Astraea. The released TensorFlow
-Astraea runtime is [separate](astraea/). The configuration selects the
-[state](olympus/states/), [reward](olympus/rewards/), [action](olympus/actions/)
-and [network environment](olympus/environments/README.md). See the
-[architecture diagrams](olympus/docs/README.md) for details.
-
-For a reproducible run, retain the configuration, software versions, seed,
-checkpoint hash, episode traces and benchmark CSVs. The [reproduction guide](QUICKSTART.md)
-explains where Olympus writes these files. See [provenance](PROVENANCE.md)
-for the source snapshot, external dependencies and distribution scope.
+Keep the resolved configuration, software versions, seed, checkpoint hash,
+traces and benchmark CSVs with each result. [Provenance](PROVENANCE.md)
+describes the source and external dependencies.

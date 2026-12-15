@@ -1,73 +1,34 @@
-# Jellyfin client-side benchmark on Linux
+# Jellyfin playback workload
 
-## Install
+This workload measures playback from a Linux client. Use your own Jellyfin
+server and keep its saved authentication file private.
 
 ```bash
 cd workloads/jellyfin
 python3 -m venv .venv
-source .venv/bin/activate
+. .venv/bin/activate
 python -m pip install -r requirements.txt
 playwright install --with-deps chromium
-```
-
-## Save a login session
-
-Replace the example host with your server. Keep the authentication file
-and run data private. The optional server setup script modifies firewall
-rules and expects `TAILSCALE_IP` to be set to the server’s tailnet IPv4 address.
-
-```bash
-playwright codegen --save-storage=auth.json \
-  "https://media.example.org/web/"
-```
-
-Log in, verify the item is accessible, then close the Playwright browser.
-
-Protect the saved token:
-
-```bash
+playwright codegen --save-storage=auth.json "https://media.example.org/web/"
 chmod 600 auth.json
-
 ```
 
-## First run
+Log in through the browser, confirm the item is accessible, and close it.
+Set the item URL and run an initial manual test.
 
 ```bash
 export JELLYFIN_URL='https://media.example.org/web/#/details?id=YOUR_ITEM_ID'
-chmod +x run_benchmark.sh
 ./run_benchmark.sh baseline-linux
 ```
 
-Click Play when prompted. Results are written to `results/<run-id>/`.
-
-## Automatic play
-
-After confirming the UI works, run directly without `--manual-play`:
+Click Play when prompted. Results are written under `results/<run-id>/`.
+After checking playback, run the client directly for automatic play.
 
 ```bash
-.venv/bin/python jellyfin_client_benchmark.py \
-  --url "$JELLYFIN_URL" \
-  --auth auth.json \
-  --duration 180 \
-  --label baseline-linux
+.venv/bin/python jellyfin_client_benchmark.py --url "$JELLYFIN_URL" \
+  --auth auth.json --duration 180 --label baseline-linux
+.venv/bin/python combine_summaries.py --results results --output all-runs.csv
 ```
 
-## Repeat ten times
-
-```bash
-for i in $(seq 1 10); do
-  .venv/bin/python jellyfin_client_benchmark.py \
-    --url "$JELLYFIN_URL" \
-    --auth auth.json \
-    --duration 180 \
-    --label "baseline-linux-rep-$i"
-done
-```
-
-## Combine run summaries
-
-```bash
-.venv/bin/python combine_summaries.py \
-  --results results \
-  --output all-runs.csv
-```
+Repeat runs with distinct labels when comparing controllers. The optional
+server setup script changes firewall rules and requires `TAILSCALE_IP`.
