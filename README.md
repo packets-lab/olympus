@@ -35,6 +35,7 @@ and benchmark dry runs.
 | Build Mininet, the kernel interface or RayNet | [Build guide](BUILD.md) |
 | Train or evaluate a controller | [Experiment guide](QUICKSTART.md) |
 | Install checkpoints | [Weights](WEIGHTS.md) |
+| Inspect the available plot and training data | [Published data](data_published/README.md) |
 | Compare controllers | [Benchmarks](benchmarks/README.md) |
 | Deploy a policy | [Per-flow](olympus/deployment/README.md), [batch](olympus/deployment_batch/README.md), or [continual SAC](olympus/deployment_crl/README.md) |
 | Measure application performance | [File transfers](workloads/file_transfer/README.md) or [Jellyfin](workloads/jellyfin/README.md) |

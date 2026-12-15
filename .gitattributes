@@ -1,2 +1,5 @@
 # Diff context lines must retain their leading space.
 *.patch -whitespace
+
+# Preserve source CSV line endings and byte-level hashes.
+data_published/**/*.csv -text -whitespace
