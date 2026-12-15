@@ -28,6 +28,12 @@ benchmark figure PDFs and two environment-return PDFs from the upload. These
 are the original outputs and can be inspected alongside the data. They do not
 contain the missing source CSVs as embedded files.
 
+[benchmark_pdfs/](benchmark_pdfs/) contains 1,333 original benchmark PDFs
+from the working Olympusv2 tree. The inter-RTT and intra-RTT folders each
+contain 551 PDFs, and efficiency contains 231. Their original per-approach
+and per-run paths are preserved. Only PDF files were copied from those
+benchmark directories.
+
 ## Benchmark data
 
 [benchmarks/](benchmarks/README.md) contains approximate inter-RTT, intra-RTT

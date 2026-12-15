@@ -2,7 +2,9 @@
 
 The uploaded Olympusv2 folder contains the published comparison PDFs but not
 the original `summary.csv` and `metrics.csv` files used to draw them. This
-folder contains the benchmark data available from both sources.
+folder contains the benchmark data available from both sources. The original
+per-run and aggregate [benchmark PDFs](../benchmark_pdfs/) are stored separately
+with their directory structure preserved.
 
 - [astraea_sim_points.csv](astraea_sim_points.csv) is an existing aggregate
   file from the working Olympusv2 tree. It covers the simulation-trained
