@@ -1,0 +1,82 @@
+# Dedicated dynamic-link curriculum for the 134730 three-queue preset.
+# Retains the original schedules, flow mix and RTT sampling; queues are fixed
+# here at [0.1, 1, 10] BDP independently of other training presets.
+name: multiflow_interleave_rtt_fairness_mix_134730_3queues
+description: >
+  Multi-flow fairness curriculum with an explicit episode mix: 5% solo,
+  45% multi-flow with equal RTTs, and 50% multi-flow with deliberately
+  separated RTTs. Different-RTT episodes draw without replacement from the
+  exponential multiplier ladder [1x, 2x, 4x, 8x], then shuffle those RTTs
+  among agents. This prevents independent uniform samples from clustering.
+  The sampler reserves headroom for the largest RTT schedule multiplier, so
+  neither an initial per-flow RTT nor a scheduled RTT can exceed 200 ms.
+  Apart from the flow/RTT curriculum, this retains the bandwidth range,
+  join/leave dynamics, duration, and link schedules of rtt_memes.
+# Keep the smooth 100-slot curriculum order: each consecutive 100 training
+# episodes is exactly 5/45/50. All stochastic episode parameters still use
+# their seeded random samplers, and link schedules rotate across the block.
+shuffle: true
+
+sweep:
+  bw_range:    [20, 100]
+  bw_step:     20
+  delay_range: [20, 100]
+  delay_step:  20
+  # Three bottleneck-buffer depths, from a very
+  # shallow 0.1 BDP queue through a deep 10 BDP queue.
+  bdp_mult: [0.1, 1, 10]
+
+  # Declares the learner's maximum agent width. Actual episode counts are
+  # selected by episode_mix below.
+  flows: [1, 2, 3, 4]
+
+  # One complete pool cycle has exactly this composition. Multi-flow counts
+  # are distributed round-robin over 2, 3, and 4 agents inside each class.
+  episode_mix:
+    - name: solo
+      percent: 5
+      flows: [1]
+      per_flow_rtt_mode: same
+    - name: same_rtt
+      percent: 45
+      flows: [2, 3, 4]
+      per_flow_rtt_mode: same
+    - name: different_rtt
+      percent: 50
+      flows: [2, 3, 4]
+      per_flow_rtt_mode: spread
+
+  # Spread mode takes evenly spaced entries across this ladder: two flows get
+  # 1x/8x, three get 1x/4x/8x, and four get the complete ladder. The common
+  # scale is reduced when necessary to leave room for scheduled RTT increases.
+  per_flow_rtt_spread_multipliers: [1, 2, 4, 8]
+  per_flow_rtt_spread_shuffle: true
+  per_flow_rtt_max_ms: 200
+
+  agent_join_pattern: random
+  agent_join_max_frac: 0.2
+  flow_lifetime_pattern: random
+  flow_lifetime_min_frac: 0.25
+  flow_lifetime_max_frac: 0.9
+  flow_lifetime_keep_one: true
+  duration: 120
+
+  link_schedules:
+    # 7-change / 15s cadence: BW only.
+    - [{t: 15, bw_frac: 0.5},  {t: 30, bw_frac: 1.0}, {t: 45, bw_frac: 0.5},  {t: 60, bw_frac: 1.0}, {t: 75, bw_frac: 0.5},  {t: 90, bw_frac: 1.0}, {t: 105, bw_frac: 0.5}]
+    - [{t: 15, bw_frac: 2.0},  {t: 30, bw_frac: 1.0}, {t: 45, bw_frac: 2.0},  {t: 60, bw_frac: 1.0}, {t: 75, bw_frac: 2.0},  {t: 90, bw_frac: 1.0}, {t: 105, bw_frac: 2.0}]
+    - [{t: 15, bw_frac: 0.75}, {t: 30, bw_frac: 1.5}, {t: 45, bw_frac: 0.5},  {t: 60, bw_frac: 2.0}, {t: 75, bw_frac: 0.75}, {t: 90, bw_frac: 1.5}, {t: 105, bw_frac: 0.5}]
+    # 7-change / 15s cadence: RTT only.
+    - [{t: 15, delay_frac: 2.0}, {t: 30, delay_frac: 1.0}, {t: 45, delay_frac: 2.0}, {t: 60, delay_frac: 1.0}, {t: 75, delay_frac: 2.0}, {t: 90, delay_frac: 1.0}, {t: 105, delay_frac: 2.0}]
+    - [{t: 15, delay_frac: 0.5}, {t: 30, delay_frac: 2.0}, {t: 45, delay_frac: 0.5}, {t: 60, delay_frac: 2.0}, {t: 75, delay_frac: 0.5}, {t: 90, delay_frac: 2.0}, {t: 105, delay_frac: 0.5}]
+    # 7-change / 15s cadence: BW and RTT.
+    - [{t: 15, bw_frac: 0.5, delay_frac: 2.0}, {t: 30, bw_frac: 1.0, delay_frac: 1.0}, {t: 45, bw_frac: 0.5, delay_frac: 2.0}, {t: 60, bw_frac: 1.0, delay_frac: 1.0}, {t: 75, bw_frac: 0.5, delay_frac: 2.0}, {t: 90, bw_frac: 1.0, delay_frac: 1.0}, {t: 105, bw_frac: 0.5, delay_frac: 2.0}]
+    - [{t: 15, bw_frac: 2.0, delay_frac: 0.5}, {t: 30, bw_frac: 1.0, delay_frac: 1.0}, {t: 45, bw_frac: 2.0, delay_frac: 0.5}, {t: 60, bw_frac: 1.0, delay_frac: 1.0}, {t: 75, bw_frac: 2.0, delay_frac: 0.5}, {t: 90, bw_frac: 1.0, delay_frac: 1.0}, {t: 105, bw_frac: 2.0, delay_frac: 0.5}]
+    # Single change / static.
+    - [{t: 15, bw_frac: 0.5}]
+    - [{t: 15, bw_frac: 2.0}]
+    - [{t: 15, delay_frac: 2.0}]
+    - [{t: 15, delay_frac: 0.5}]
+    - [{t: 15, bw_frac: 0.5, delay_frac: 2.0}]
+    - [{t: 15, bw_frac: 2.0, delay_frac: 0.5}]
+    - []

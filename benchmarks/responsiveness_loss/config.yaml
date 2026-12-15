@@ -1,0 +1,33 @@
+# Responsiveness with random loss. The bandwidth/RTT traces are identical to
+# responsiveness/config.yaml: same runs, seeds, change interval, bandwidth
+# range and RTT grid. At t=0 and at every 15-s change, each trace step also
+# draws a packet loss rate uniformly from loss_pct_range (percent), applied as
+# netem random loss on the data path. Loss has its own seeded stream, so the
+# bandwidth/RTT draws are unchanged. loss_free_config names the loss-free
+# suite, whose CDFs are overlaid on these in the comparison figure.
+# Keep every trace key below in step with that config.
+
+approaches_config: ../config.yaml
+output_root: data
+loss_free_config: ../responsiveness/config.yaml
+per_model_baselines: [cubic, astraea, bbr3]
+latest_model_baselines: [cubic, astraea, bbr3]
+
+benchmark:
+  name: big_random_bw_discrete_rtt_loss0to5_15s_300s
+  runs: 50
+  n_parallel: 20  # 1 flow per trial; at most 20 flows at once
+  duration_s: 300
+  change_interval_s: 15
+  bw_min_mbps: 10
+  bw_max_mbps: 100
+  rtt_ms_values: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200]
+  bdp_multipliers: [1]
+  seed_offset: 0
+  loss_pct_range: [0, 5]
+  loss_seed_offset: 1000000
+  flows: 1
+  measure_interval_s: 1.0
+  kernel_cport_base: 33000
+  plot_episodes: true
+  deterministic_inference: true

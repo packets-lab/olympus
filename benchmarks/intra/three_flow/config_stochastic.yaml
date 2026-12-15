@@ -1,0 +1,30 @@
+# Three-flow matrix of config.yaml with sampled (stochastic) policy actions,
+# the default. Learned policies draw each action from the actor's
+# distribution, as their training workers do, instead of applying its mean.
+# Results are kept apart from the deterministic ones in data/ so neither run
+# resumes over the other.
+# sudo -E ./venv_training/bin/python -m benchmarks.intra.three_flow.benchmark \
+#   --approach ma_dreamer_20261202-153709_step14000
+
+approaches_config: ../../config.yaml
+output_root: data_stochastic
+
+benchmark:
+  bandwidth_mbps: 100
+  rtt_ms_values: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200]
+  runs_per_cell: 5
+  duration_s: 200
+  first_flow_start_s: 0
+  second_flow_start_s: 20
+  score_window_s: 100
+  measure_interval_s: 1.0
+  n_parallel: 6  # 3 flows per trial; at most 20 flows at once
+  kernel_cport_base: 57000
+  deterministic_inference: false
+  tcp_buffer_multiplier: 22
+  disable_offload: true
+
+  three_flow:
+    bdp_multipliers: [1]
+    flows: 3
+    flow_stagger_s: 20

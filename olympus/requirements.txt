@@ -1,0 +1,10 @@
+# Olympus training, deployment, analysis and benchmarks (Python 3.8).
+# Install the desired CPU or CUDA build of torch first.
+torch==2.4.1
+numpy==1.24.4
+PyYAML==6.0.3
+matplotlib==3.7.5
+SciencePlots==2.2.2
+mininet==2.3.0.dev6
+pandas==2.0.3
+PyMuPDF==1.24.11

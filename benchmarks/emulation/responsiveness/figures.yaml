@@ -1,0 +1,12 @@
+figures:
+  - name: ma_dreamer
+    description: Single-flow MA-Dreamer responsiveness.
+    data_folders:
+      - ma_dreamer_general
+  - name: baselines
+    description: Kernel and released controllers
+    data_folders:
+      - cubic
+      - bbr3
+      - bbr1
+      - astraea

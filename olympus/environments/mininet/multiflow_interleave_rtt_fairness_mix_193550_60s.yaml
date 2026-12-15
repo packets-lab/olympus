@@ -1,0 +1,125 @@
+# Changes duration from 120 to 60 seconds without accelerating link changes.
+# Repeating schedules change at 15, 30 and 45 seconds; later events are omitted.
+# Fractional flow joins and lifetimes automatically follow the shorter duration.
+name: multiflow_interleave_rtt_fairness_mix_193550_60s
+description: 'Half-duration variant of the 193550 dynamic-link fairness curriculum:
+  60 seconds instead of 120. Retains the original 15-second link-change cadence, using
+  each schedule prefix strictly before the episode end. The 5/45/50 flow/RTT curriculum,
+  queue depths, bandwidth/RTT ranges and fractional flow join/lifetime rules are preserved.'
+shuffle: true
+sweep:
+  bw_range:
+  - 20
+  - 100
+  bw_step: 20
+  delay_range:
+  - 20
+  - 100
+  delay_step: 20
+  bdp_mult:
+  - 0.1
+  - 1
+  - 10
+  flows:
+  - 1
+  - 2
+  - 3
+  - 4
+  episode_mix:
+  - name: solo
+    percent: 5
+    flows:
+    - 1
+    per_flow_rtt_mode: same
+  - name: same_rtt
+    percent: 45
+    flows:
+    - 2
+    - 3
+    - 4
+    per_flow_rtt_mode: same
+  - name: different_rtt
+    percent: 50
+    flows:
+    - 2
+    - 3
+    - 4
+    per_flow_rtt_mode: spread
+  per_flow_rtt_spread_multipliers:
+  - 1
+  - 2
+  - 4
+  - 8
+  per_flow_rtt_spread_shuffle: true
+  per_flow_rtt_max_ms: 200
+  agent_join_pattern: random
+  agent_join_max_frac: 0.2
+  flow_lifetime_pattern: random
+  flow_lifetime_min_frac: 0.25
+  flow_lifetime_max_frac: 0.9
+  flow_lifetime_keep_one: true
+  duration: 60
+  link_schedules:
+  - - t: 15
+      bw_frac: 0.5
+    - t: 30
+      bw_frac: 1.0
+    - t: 45
+      bw_frac: 0.5
+  - - t: 15
+      bw_frac: 2.0
+    - t: 30
+      bw_frac: 1.0
+    - t: 45
+      bw_frac: 2.0
+  - - t: 15
+      bw_frac: 0.75
+    - t: 30
+      bw_frac: 1.5
+    - t: 45
+      bw_frac: 0.5
+  - - t: 15
+      delay_frac: 2.0
+    - t: 30
+      delay_frac: 1.0
+    - t: 45
+      delay_frac: 2.0
+  - - t: 15
+      delay_frac: 0.5
+    - t: 30
+      delay_frac: 2.0
+    - t: 45
+      delay_frac: 0.5
+  - - t: 15
+      bw_frac: 0.5
+      delay_frac: 2.0
+    - t: 30
+      bw_frac: 1.0
+      delay_frac: 1.0
+    - t: 45
+      bw_frac: 0.5
+      delay_frac: 2.0
+  - - t: 15
+      bw_frac: 2.0
+      delay_frac: 0.5
+    - t: 30
+      bw_frac: 1.0
+      delay_frac: 1.0
+    - t: 45
+      bw_frac: 2.0
+      delay_frac: 0.5
+  - - t: 15
+      bw_frac: 0.5
+  - - t: 15
+      bw_frac: 2.0
+  - - t: 15
+      delay_frac: 2.0
+  - - t: 15
+      delay_frac: 0.5
+  - - t: 15
+      bw_frac: 0.5
+      delay_frac: 2.0
+  - - t: 15
+      bw_frac: 2.0
+      delay_frac: 0.5
+  - []
