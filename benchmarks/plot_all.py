@@ -42,33 +42,33 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     variant = 'config.yaml' if args.deterministic else 'config_stochastic.yaml'
     jobs = [
-        ('inter-rtt', plot_inter, ROOT / 'configs' / 'benchmarks' / 'inter' / 'config.yaml'),
-        ('intra-rtt', plot_intra, ROOT / 'configs' / 'benchmarks' / 'intra' / 'config.yaml'),
-        ('efficiency', plot_efficiency, ROOT / 'configs' / 'benchmarks' / 'efficiency' / 'config.yaml'),
+        ('inter-rtt', plot_inter, ROOT / 'olympus' / 'configs' / 'benchmarks' / 'inter' / 'config.yaml'),
+        ('intra-rtt', plot_intra, ROOT / 'olympus' / 'configs' / 'benchmarks' / 'intra' / 'config.yaml'),
+        ('efficiency', plot_efficiency, ROOT / 'olympus' / 'configs' / 'benchmarks' / 'efficiency' / 'config.yaml'),
         (
             'responsiveness', plot_responsiveness_aggregates,
-            ROOT / 'configs' / 'benchmarks' / 'responsiveness' / 'config.yaml',
+            ROOT / 'olympus' / 'configs' / 'benchmarks' / 'responsiveness' / 'config.yaml',
         ),
-        ('bandwidth', plot_bandwidth, ROOT / 'configs' / 'benchmarks' / 'bandwidth' / 'config.yaml'),
+        ('bandwidth', plot_bandwidth, ROOT / 'olympus' / 'configs' / 'benchmarks' / 'bandwidth' / 'config.yaml'),
         (
             'responsiveness-loss', plot_responsiveness_loss,
-            ROOT / 'configs' / 'benchmarks' / 'responsiveness_loss' / 'config.yaml',
+            ROOT / 'olympus' / 'configs' / 'benchmarks' / 'responsiveness_loss' / 'config.yaml',
         ),
         *(
             (suite.replace('_', '-'),
              lambda config, suite=suite: plot_staggered(config, suite),
-             ROOT / 'configs' / 'benchmarks' / 'intra' / suite / 'config.yaml')
+             ROOT / 'olympus' / 'configs' / 'benchmarks' / 'intra' / suite / 'config.yaml')
             for suite in ('three_flow', 'four_flow', 'five_flow')
         ),
         (
             'inter-five-flow',
             lambda config: plot_staggered(config, 'inter_five_flow'),
-            ROOT / 'configs' / 'benchmarks' / 'inter' / 'five_flow' / 'config.yaml',
+            ROOT / 'olympus' / 'configs' / 'benchmarks' / 'inter' / 'five_flow' / 'config.yaml',
         ),
         (
             'inter-five-flow-inverse',
             lambda config: plot_staggered(config, 'inter_five_flow_inverse'),
-            ROOT / 'configs' / 'benchmarks' / 'inter' / 'five_flow_inverse' / 'config.yaml',
+            ROOT / 'olympus' / 'configs' / 'benchmarks' / 'inter' / 'five_flow_inverse' / 'config.yaml',
         ),
     ]
     jobs = [(name, plotter, config.with_name(variant))

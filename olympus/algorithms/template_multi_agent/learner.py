@@ -18,7 +18,7 @@ largest episode. The buffer/extract and the update step are the algorithm-specif
 parts (`# TODO`); see ma_td3/learner.py (off-policy CTDE) for a complete reference.
 
 Usage (started by the orchestrator):
-  python olympus/algorithms/<your_alg>/learner.py --config configs/training/config.yaml --port 6301
+  python olympus/algorithms/<your_alg>/learner.py --config olympus/configs/training/config.yaml --port 6301
 """
 
 import argparse

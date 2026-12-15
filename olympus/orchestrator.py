@@ -15,7 +15,7 @@ The learner, reward, state, and action are hot-swappable through config.yaml:
 Usage:
   sudo -E env PATH="$PATH" HOME="$HOME" \\
     python olympus/orchestrator.py \\
-      --config configs/training/config.yaml
+      --config olympus/configs/training/config.yaml
 """
 
 import argparse
@@ -39,7 +39,7 @@ import yaml
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(_HERE)
-_ENV_DIR = os.path.join(_ROOT, 'configs', 'environments')
+_ENV_DIR = os.path.join(_ROOT, 'olympus', 'configs', 'environments')
 # Environment backend type → subfolder under environments/. The link/traffic
 # emulator currently provided is Mininet; selecting it picks environments/mininet/.
 _DEFAULT_ENV_TYPE = 'mininet'

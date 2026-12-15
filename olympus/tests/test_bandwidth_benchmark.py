@@ -12,7 +12,7 @@ from benchmarks.bandwidth import plot
 from benchmarks import common, paper_style
 
 
-CONFIG = Path(__file__).resolve().parents[2] / 'configs/benchmarks/bandwidth/config.yaml'
+CONFIG = Path(__file__).resolve().parents[2] / 'olympus/configs/benchmarks/bandwidth/config.yaml'
 BANDWIDTHS = list(range(10, 101, 10)) + [200, 300, 400, 500, 1000, 2000, 5000]
 
 

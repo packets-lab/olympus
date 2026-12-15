@@ -11,7 +11,7 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class DreamerEnvironmentTest(unittest.TestCase):
     def _load(self, backend):
-        path = os.path.join(_ROOT, '..', 'configs', 'environments', backend, 'dreamer.yaml')
+        path = os.path.join(_ROOT, '..', 'olympus', 'configs', 'environments', backend, 'dreamer.yaml')
         with open(path) as stream:
             return yaml.safe_load(stream)
 

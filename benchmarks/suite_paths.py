@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 def config_path(suite: str, stochastic: bool = True) -> Path:
     """The suite's config_stochastic.yaml, or config.yaml for deterministic."""
     name = 'config_stochastic.yaml' if stochastic else 'config.yaml'
-    return HERE.parent / 'configs' / 'benchmarks' / suite / name
+    return HERE.parent / 'olympus' / 'configs' / 'benchmarks' / suite / name
 
 
 def output_root(suite: str, stochastic: bool = True) -> Path:

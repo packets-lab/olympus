@@ -1,6 +1,6 @@
 # MA-Dreamer
 
-MA-Dreamer is [`dreamer_v3`](../dreamer_v3/) extended to jointly train several
+MA-Dreamer is [`dreamer_v3`](../dreamer_v3) extended to jointly train several
 congestion-control flows that share one episode, using a training-only global
 world model to produce a *shared* imagined rollout for every agent. It is a
 multi-agent, CTDE (centralized-training, decentralized-execution) world-model

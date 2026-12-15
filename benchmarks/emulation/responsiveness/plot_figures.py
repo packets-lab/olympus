@@ -21,7 +21,7 @@ os.makedirs(os.environ['MPLCONFIGDIR'], exist_ok=True)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _BENCHMARKS = os.path.dirname(_HERE)
 _ROOT = os.path.dirname(os.path.dirname(_BENCHMARKS))
-_DEFAULT_VARIANT_DIR = os.path.join(_ROOT, 'configs', 'benchmarks', 'emulation/responsiveness')
+_DEFAULT_VARIANT_DIR = os.path.join(_ROOT, 'olympus', 'configs', 'benchmarks', 'emulation/responsiveness')
 sys.path.insert(0, _ROOT)
 
 import matplotlib

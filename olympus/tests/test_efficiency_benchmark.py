@@ -6,7 +6,7 @@ from benchmarks import common
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CONFIG = ROOT / 'configs' / 'benchmarks' / 'efficiency' / 'config.yaml'
+CONFIG = ROOT / 'olympus' / 'configs' / 'benchmarks' / 'efficiency' / 'config.yaml'
 
 
 class EfficiencyBenchmarkTest(unittest.TestCase):

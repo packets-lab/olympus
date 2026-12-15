@@ -28,7 +28,7 @@ def heatmap(ax,rows,field,title):
     image=ax.imshow(matrix,origin='lower',aspect='auto',vmin=0,vmax=1,cmap='viridis'); ax.set_xticks(range(len(xs)),[f'{v:g}' for v in xs]); ax.set_yticks(range(len(ys)),[f'{v:g}' for v in ys]); ax.set(xlabel='Bandwidth (Mbps)',ylabel='Flow-2 RTT (ms)',title=title); return image
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(); parser.add_argument('--config',default=str((Path(__file__).resolve().parents[3] / 'configs/benchmarks/scenarios/inter_rtt_fairness' / 'config.yaml'))); parser.add_argument('--output'); parser.add_argument('--debug',action='store_true'); args=parser.parse_args(argv); config=Path(args.config).resolve(); manifest,_=load_benchmark(config,debug=args.debug); root=output_root(config,manifest); output=Path(args.output) if args.output else root/'benchmark_summary.pdf'; output.parent.mkdir(parents=True,exist_ok=True); rows=records(root)
+    parser=argparse.ArgumentParser(); parser.add_argument('--config',default=str((Path(__file__).resolve().parents[3] / 'olympus/configs/benchmarks/scenarios/inter_rtt_fairness' / 'config.yaml'))); parser.add_argument('--output'); parser.add_argument('--debug',action='store_true'); args=parser.parse_args(argv); config=Path(args.config).resolve(); manifest,_=load_benchmark(config,debug=args.debug); root=output_root(config,manifest); output=Path(args.output) if args.output else root/'benchmark_summary.pdf'; output.parent.mkdir(parents=True,exist_ok=True); rows=records(root)
     if not rows: print(f'[inter_rtt_plot] no per-flow traces beneath {root}'); return 1
     runs=sorted({r['run'] for r in rows}); fig,axes=plt.subplots(2,len(runs),figsize=(6*len(runs),9),squeeze=False,constrained_layout=True); image=None
     for column,run in enumerate(runs):

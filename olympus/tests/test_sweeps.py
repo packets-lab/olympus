@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BENCHMARKS = ROOT / 'configs' / 'benchmarks'
+BENCHMARKS = ROOT / 'olympus' / 'configs' / 'benchmarks'
 RESULTS = ROOT / 'benchmarks'
 RTTS = list(range(10, 201, 10))
 QUEUES = [1]

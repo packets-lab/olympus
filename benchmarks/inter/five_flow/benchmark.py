@@ -21,7 +21,7 @@ def _plot(config_path: str) -> int:
 
 
 def main(argv=None) -> int:
-    config = str((Path(__file__).resolve().parents[3] / 'configs/benchmarks/inter/five_flow' / 'config_stochastic.yaml'))
+    config = str((Path(__file__).resolve().parents[3] / 'olympus/configs/benchmarks/inter/five_flow' / 'config_stochastic.yaml'))
     return run(config, SUITE, _plot, argv)
 
 

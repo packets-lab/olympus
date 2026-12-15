@@ -170,7 +170,7 @@ def plot_from_config(config_path: str) -> int:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument('--config', default=str((Path(__file__).resolve().parents[2] / 'configs/benchmarks/intra' / 'config.yaml')))
+    parser.add_argument('--config', default=str((Path(__file__).resolve().parents[2] / 'olympus/configs/benchmarks/intra' / 'config.yaml')))
     args = parser.parse_args(argv)
     return plot_from_config(args.config)
 

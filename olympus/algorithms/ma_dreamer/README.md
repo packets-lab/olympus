@@ -7,7 +7,7 @@ mask. It supports imagined trajectories shared across flows.
 
 The learner aligns transitions by episode and step. It masks absent flows and
 uses per-flow rewards and throughput fairness to form bounded credit targets.
-The [default preset](../../../configs/training/config.yaml) uses Astraea observations and actions
+The [default preset](../../configs/training/config.yaml) uses Astraea observations and actions
 with the SAGE reward.
 
 From the repository root, begin with the CPU checks in the

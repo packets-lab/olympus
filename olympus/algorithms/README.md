@@ -12,8 +12,8 @@ learner and worker contracts.
 
 ## Add an algorithm
 
-1. Copy [template_single_agent](template_single_agent/) or
-   [template_multi_agent](template_multi_agent/) to a new package in this directory.
+1. Copy [template_single_agent](template_single_agent) or
+   [template_multi_agent](template_multi_agent) to a new package in this directory.
 2. Implement the model, learner and worker. Keep `MULTI_AGENT` in `__init__.py`
    consistent with the rollout type.
 3. Add a configuration selecting your package and its

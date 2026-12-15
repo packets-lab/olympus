@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class ReleaseTest(unittest.TestCase):
     def test_training_presets(self):
-        for path in sorted((ROOT / 'configs/training').glob('*.yaml')):
+        for path in sorted((ROOT / 'olympus/configs/training').glob('*.yaml')):
             with self.subTest(preset=path.name):
                 cfg = yaml.safe_load(path.read_text())
                 self.assertIs(cfg['outputs']['plot_episodes'], True)
@@ -55,7 +55,7 @@ class ReleaseTest(unittest.TestCase):
                     load_state_module(item['algorithm'], item['state'])
 
     def test_scenario_matrices(self):
-        configs = sorted((ROOT / 'configs/benchmarks/scenarios').glob('*/config.yaml'))
+        configs = sorted((ROOT / 'olympus/configs/benchmarks/scenarios').glob('*/config.yaml'))
         self.assertEqual(len(configs), 5)
         for config in configs:
             for debug in (False, True):
@@ -95,7 +95,7 @@ class ReleaseTest(unittest.TestCase):
                         self.assertEqual((config.parent / spec['approaches_config']).resolve(), REGISTRY)
 
     def test_default_controller(self):
-        cfg = yaml.safe_load((ROOT / 'configs/training/config.yaml').read_text())
+        cfg = yaml.safe_load((ROOT / 'olympus/configs/training/config.yaml').read_text())
         self.assertEqual(cfg['runtime'], {
             'algorithm': 'ma_dreamer', 'state': 'astraea',
             'action': 'astraea', 'reward': 'sage',

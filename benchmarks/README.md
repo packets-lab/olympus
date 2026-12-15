@@ -1,6 +1,6 @@
 # Benchmarks
 
-All experiments use one command and the shared controller [registry](../configs/benchmarks/config.yaml).
+All experiments use one command and the shared controller [registry](../olympus/configs/benchmarks/config.yaml).
 From the repository root, list the profiles and check a plan.
 
 ```bash
@@ -32,7 +32,7 @@ The sweep samples actions by default. Use `--deterministic` for mean actions.
 Each mode has a separate output folder. The pinned kernel registers BBRv3 as
 `bbr`; check the running kernel before labeling results.
 
-Configurations are grouped under [configs/benchmarks](../configs/benchmarks/). Experiment folders contain the code and plots. `config.yaml` sets
+Configurations are grouped under [olympus/configs/benchmarks](../olympus/configs/benchmarks). Experiment folders contain the code and plots. `config.yaml` sets
 deterministic sweep parameters, `config_stochastic.yaml` sets sampled actions,
 and `config_reference.yaml` selects reference settings where available. Each
 config sets its output root. Logs go to `benchmarks/logs/`.

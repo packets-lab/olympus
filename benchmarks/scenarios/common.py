@@ -13,7 +13,7 @@ import tempfile
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-APPROACHES_CONFIG = ROOT / 'configs' / 'benchmarks' / 'config.yaml'
+APPROACHES_CONFIG = ROOT / 'olympus' / 'configs' / 'benchmarks' / 'config.yaml'
 
 
 def load_approaches(path=APPROACHES_CONFIG):

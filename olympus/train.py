@@ -9,7 +9,7 @@ and warnings. The full raw output is preserved in olympus/logs/ so nothing is
 lost. Use --verbose to stream the raw child output instead.
 
 Usage:
-    sudo -E ./venv_training/bin/python olympus/train.py --config configs/training/config.yaml
+    sudo -E ./venv_training/bin/python olympus/train.py --config olympus/configs/training/config.yaml
 """
 
 import argparse
@@ -456,7 +456,7 @@ def _handle_line(raw: str, dash: _Dashboard) -> None:
 def _parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(
         description='Train with a condensed live progress interface.')
-    ap.add_argument('--config', default=str(_HERE.parent / 'configs/training/config.yaml'))
+    ap.add_argument('--config', default=str(_HERE.parent / 'olympus/configs/training/config.yaml'))
     ap.add_argument('--episodes', type=int, default=None,
                     help='override episodes from the config')
     ap.add_argument('--max-steps', type=int, default=None,

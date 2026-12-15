@@ -18,7 +18,7 @@ critic target scale stays O(1) instead of scaling with raw reward magnitude.
 
 Usage (started by orchestrator):
   python olympus/algorithms/td3/learner.py \
-    --config configs/training/config.yaml
+    --config olympus/configs/training/config.yaml
 """
 
 import argparse

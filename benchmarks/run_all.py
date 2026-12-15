@@ -20,36 +20,36 @@ if str(ROOT) not in sys.path:
 
 from benchmarks.plot_views import latest_model_key
 
-APPROACHES_CONFIG = ROOT / 'configs' / 'benchmarks' / 'config.yaml'
+APPROACHES_CONFIG = ROOT / 'olympus' / 'configs' / 'benchmarks' / 'config.yaml'
 LOG_DIR = HERE / 'logs'
 
 # Suite name, runner and deterministic config. Runs use the
 # config_stochastic.yaml beside each config unless --deterministic is given.
 BENCHMARKS = (
-    ('inter-rtt', HERE / 'inter' / 'benchmark.py', ROOT / 'configs' / 'benchmarks' / 'inter' / 'config.yaml'),
-    ('intra-rtt', HERE / 'intra' / 'benchmark.py', ROOT / 'configs' / 'benchmarks' / 'intra' / 'config.yaml'),
-    ('efficiency', HERE / 'efficiency' / 'benchmark.py', ROOT / 'configs' / 'benchmarks' / 'efficiency' / 'config.yaml'),
+    ('inter-rtt', HERE / 'inter' / 'benchmark.py', ROOT / 'olympus' / 'configs' / 'benchmarks' / 'inter' / 'config.yaml'),
+    ('intra-rtt', HERE / 'intra' / 'benchmark.py', ROOT / 'olympus' / 'configs' / 'benchmarks' / 'intra' / 'config.yaml'),
+    ('efficiency', HERE / 'efficiency' / 'benchmark.py', ROOT / 'olympus' / 'configs' / 'benchmarks' / 'efficiency' / 'config.yaml'),
     (
         'responsiveness',
         HERE / 'responsiveness' / 'benchmark.py',
-        ROOT / 'configs' / 'benchmarks' / 'responsiveness' / 'config.yaml',
+        ROOT / 'olympus' / 'configs' / 'benchmarks' / 'responsiveness' / 'config.yaml',
     ),
-    ('bandwidth', HERE / 'bandwidth' / 'benchmark.py', ROOT / 'configs' / 'benchmarks' / 'bandwidth' / 'config.yaml'),
+    ('bandwidth', HERE / 'bandwidth' / 'benchmark.py', ROOT / 'olympus' / 'configs' / 'benchmarks' / 'bandwidth' / 'config.yaml'),
     (
         'responsiveness-loss',
         HERE / 'responsiveness' / 'benchmark.py',
-        ROOT / 'configs' / 'benchmarks' / 'responsiveness_loss' / 'config.yaml',
+        ROOT / 'olympus' / 'configs' / 'benchmarks' / 'responsiveness_loss' / 'config.yaml',
     ),
     ('three-flow', HERE / 'intra' / 'three_flow' / 'benchmark.py',
-     ROOT / 'configs' / 'benchmarks' / 'intra' / 'three_flow' / 'config.yaml'),
+     ROOT / 'olympus' / 'configs' / 'benchmarks' / 'intra' / 'three_flow' / 'config.yaml'),
     ('four-flow', HERE / 'intra' / 'four_flow' / 'benchmark.py',
-     ROOT / 'configs' / 'benchmarks' / 'intra' / 'four_flow' / 'config.yaml'),
+     ROOT / 'olympus' / 'configs' / 'benchmarks' / 'intra' / 'four_flow' / 'config.yaml'),
     ('five-flow', HERE / 'intra' / 'five_flow' / 'benchmark.py',
-     ROOT / 'configs' / 'benchmarks' / 'intra' / 'five_flow' / 'config.yaml'),
+     ROOT / 'olympus' / 'configs' / 'benchmarks' / 'intra' / 'five_flow' / 'config.yaml'),
     ('inter-five-flow', HERE / 'inter' / 'five_flow' / 'benchmark.py',
-     ROOT / 'configs' / 'benchmarks' / 'inter' / 'five_flow' / 'config.yaml'),
+     ROOT / 'olympus' / 'configs' / 'benchmarks' / 'inter' / 'five_flow' / 'config.yaml'),
     ('inter-five-flow-inverse', HERE / 'inter' / 'five_flow_inverse' / 'benchmark.py',
-     ROOT / 'configs' / 'benchmarks' / 'inter' / 'five_flow_inverse' / 'config.yaml'),
+     ROOT / 'olympus' / 'configs' / 'benchmarks' / 'inter' / 'five_flow_inverse' / 'config.yaml'),
 )
 
 TIME_SERIES = ('responsiveness', 'responsive_fairness', 'fairness',
@@ -60,9 +60,9 @@ PROFILES = {
                        for name, runner, path in BENCHMARKS
                        if name in {'inter-rtt', 'intra-rtt', 'efficiency'}),
     'emulation': tuple((key.replace('_', '-'), HERE / 'emulation' / key / f'{key}.py',
-                        ROOT / 'configs' / 'benchmarks' / 'emulation' / key / 'config.yaml') for key in TIME_SERIES),
+                        ROOT / 'olympus' / 'configs' / 'benchmarks' / 'emulation' / key / 'config.yaml') for key in TIME_SERIES),
     'scenarios': tuple((key.replace('_', '-'), HERE / 'scenarios' / 'common.py',
-                        ROOT / 'configs' / 'benchmarks' / 'scenarios' / key / 'config.yaml') for key in TIME_SERIES),
+                        ROOT / 'olympus' / 'configs' / 'benchmarks' / 'scenarios' / key / 'config.yaml') for key in TIME_SERIES),
 }
 
 PROGRESS_RE = re.compile(r'\((\d+)/(\d+)\)')
@@ -214,7 +214,7 @@ def _parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description='Run Olympus benchmarks.')
     parser.add_argument('--list', action='store_true', help='list profiles, experiments and controllers')
     parser.add_argument('--profile', choices=PROFILES, default='sweep')
-    parser.add_argument('--approach', action='append', help='controller from configs/benchmarks/config.yaml, repeatable')
+    parser.add_argument('--approach', action='append', help='controller from olympus/configs/benchmarks/config.yaml, repeatable')
     parser.add_argument('--experiment', action='append', help='experiment in this profile, repeatable')
     parser.add_argument('--debug', action='store_true', help='use the short scenario matrix')
     mode = parser.add_mutually_exclusive_group()

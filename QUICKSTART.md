@@ -7,18 +7,18 @@ dedicated machine and run one training, evaluation or deployment job at a time.
 
 ## Training presets
 
-| YAML under `configs/training/` | Learner | Collection | Episode budget |
+| YAML under `olympus/configs/training/` | Learner | Collection | Episode budget |
 | --- | --- | --- | ---: |
-| [config.yaml](configs/training/config.yaml) | MA-Dreamer | Mininet, multiple flows and RTTs | 5,000 |
-| [astraea.yaml](configs/training/astraea.yaml) | MA-TD3 | Mininet | 1,000 |
-| [orca.yaml](configs/training/orca.yaml) | Orca | Mininet | 1,000 |
-| [orca_raynet.yaml](configs/training/orca_raynet.yaml) | Orca | RayNet | 1,000 |
-| [dreamer_simulation.yaml](configs/training/dreamer_simulation.yaml) | DreamerV3 | RayNet | 1,000 |
-| [dreamer.yaml](configs/training/dreamer.yaml) | DreamerV3 | RayNet warmup, then Mininet with mixed replay | 1,000 |
-| [unify.yaml](configs/training/unify.yaml) | DreamerV3 | Mixed collection | 4,000 |
-| [unify_testing.yaml](configs/training/unify_testing.yaml) | DreamerV3 | Mixed collection | 4,000 |
-| [proteus.yaml](configs/training/proteus.yaml) | SAC | Mininet | 500 |
-| [proteus_champion.yaml](configs/training/proteus_champion.yaml) | SAC | Mininet with a held-out deployment regime | 400 |
+| [config.yaml](olympus/configs/training/config.yaml) | MA-Dreamer | Mininet, multiple flows and RTTs | 5,000 |
+| [astraea.yaml](olympus/configs/training/astraea.yaml) | MA-TD3 | Mininet | 1,000 |
+| [orca.yaml](olympus/configs/training/orca.yaml) | Orca | Mininet | 1,000 |
+| [orca_raynet.yaml](olympus/configs/training/orca_raynet.yaml) | Orca | RayNet | 1,000 |
+| [dreamer_simulation.yaml](olympus/configs/training/dreamer_simulation.yaml) | DreamerV3 | RayNet | 1,000 |
+| [dreamer.yaml](olympus/configs/training/dreamer.yaml) | DreamerV3 | RayNet warmup, then Mininet with mixed replay | 1,000 |
+| [unify.yaml](olympus/configs/training/unify.yaml) | DreamerV3 | Mixed collection | 4,000 |
+| [unify_testing.yaml](olympus/configs/training/unify_testing.yaml) | DreamerV3 | Mixed collection | 4,000 |
+| [proteus.yaml](olympus/configs/training/proteus.yaml) | SAC | Mininet | 500 |
+| [proteus_champion.yaml](olympus/configs/training/proteus_champion.yaml) | SAC | Mininet with a held-out deployment regime | 400 |
 
 These are training budgets in the supplied YAML files. A published checkpoint
 may be an intermediate snapshot or come from a different training run.
@@ -31,7 +31,7 @@ RayNet-only run. For a short integration check, limit it to one episode.
 
 ```bash
 ./build.sh --with-sim sim
-./venv_training/bin/python olympus/train.py --config configs/training/orca_raynet.yaml --episodes 1
+./venv_training/bin/python olympus/train.py --config olympus/configs/training/orca_raynet.yaml --episodes 1
 ```
 
 Remove `--episodes 1` for the preset budget. A single episode exercises
@@ -44,7 +44,7 @@ run a single MA-Dreamer episode.
 
 ```bash
 ./build.sh verify
-sudo -E ./venv_training/bin/python olympus/train.py --config configs/training/config.yaml --episodes 1
+sudo -E ./venv_training/bin/python olympus/train.py --config olympus/configs/training/config.yaml --episodes 1
 ```
 
 Inspect the build report for missing requirements before launching training.
@@ -76,7 +76,7 @@ Replay persistence depends on the learner and its configuration.
 
 For a Mininet checkpoint with a single training backend, set `RUN` to its
 run directory. This example uses the MA-Dreamer entry in the shared
-[benchmark registry](configs/benchmarks/config.yaml).
+[benchmark registry](olympus/configs/benchmarks/config.yaml).
 
 ```bash
 RUN=olympus/models/ma_dreamer_general

@@ -22,7 +22,7 @@ the invoking user, so the tree never ends up root-owned.
 Live learned TCP control needs a patched Linux kernel to read per-flow TCP
 statistics and write the congestion window. CPU tests and RayNet simulation
 can run without this patch. Use a dedicated, recoverable Linux test host.
-[`kernel/patch/linux-6.13.7-sockopts-deepcc-mutant.patch`](kernel/patch/)
+[`kernel/patch/linux-6.13.7-sockopts-deepcc-mutant.patch`](kernel/patch)
 targets [Google BBR v3, Linux 6.13.7](https://github.com/google/bbr/tree/90210de4b779d40496dee0b89081780eeddf2a60).
 It needs the separate BBRv1 implementation in that tree. The patch adds the following features.
 
@@ -131,7 +131,7 @@ Three C binaries:
 
 | Binary | Built from | Used by |
 | --- | --- | --- |
-| `olympus/oc_bridge` | `olympus/oc_bridge.c` (via `olympus/build_listener.sh`) | the orchestrator, once per flow — `paths.listener` in `configs/training/config.yaml` |
+| `olympus/oc_bridge` | `olympus/oc_bridge.c` (via `olympus/build_listener.sh`) | the orchestrator, once per flow — `paths.listener` in `olympus/configs/training/config.yaml` |
 | `astraea_listener` | `astraea_listener.c` | the deployments and `kind: astraea` benchmark approaches |
 | `oc_listener` | `oc_listener.c` | legacy option-critic entry points |
 

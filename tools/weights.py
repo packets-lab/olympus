@@ -8,7 +8,7 @@ import sys
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = ROOT / 'configs' / 'benchmarks' / 'config.yaml'
+REGISTRY = ROOT / 'olympus' / 'configs' / 'benchmarks' / 'config.yaml'
 
 
 def required_files(entry):

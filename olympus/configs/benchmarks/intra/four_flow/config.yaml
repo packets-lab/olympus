@@ -1,0 +1,31 @@
+# Four flows on one RTT, joining at 0, 20, 40 and 60 s and all running to 200 s.
+# Scored on the last 100 s, when all four share the link: per second,
+# R_fair = std(x) / mean(x) / 4 over the flows' receiver goodputs (the
+# throughput CV/n), and the figures show 1 - R_fair and the min/max
+# goodput ratio against RTT. The RTT sweep matches the intra-RTT suite; the
+# queue is 1 BDP. Deterministic variant: run_all --deterministic.
+# sudo -E ./venv_training/bin/python -m benchmarks.intra.four_flow.benchmark \
+#   --config olympus/configs/benchmarks/intra/four_flow/config.yaml --approach astraea
+
+approaches_config: ../../config.yaml
+output_root: ../../../../../benchmarks/intra/four_flow/data
+
+benchmark:
+  bandwidth_mbps: 100
+  rtt_ms_values: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200]
+  runs_per_cell: 5
+  duration_s: 200
+  first_flow_start_s: 0
+  second_flow_start_s: 20
+  score_window_s: 100
+  measure_interval_s: 1.0
+  n_parallel: 5  # 4 flows per trial; at most 20 flows at once
+  kernel_cport_base: 59000
+  deterministic_inference: true
+  tcp_buffer_multiplier: 22
+  disable_offload: true
+
+  four_flow:
+    bdp_multipliers: [1]
+    flows: 4
+    flow_stagger_s: 20

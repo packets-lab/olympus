@@ -13,7 +13,7 @@ from olympus import orchestrator
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _SCENARIO = os.path.join(
     _ROOT,
-    '..', 'configs', 'environments',
+    '..', 'olympus', 'configs', 'environments',
     'mininet',
     'multiflow_interleave_rtt_fairness_mix.yaml',
 )

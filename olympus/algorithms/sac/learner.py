@@ -22,7 +22,7 @@ The IPC / replay / checkpoint scaffolding is intentionally shared idiom with
 the td3 learner so runs are directly comparable.
 
 Usage (started by orchestrator):
-  python olympus/algorithms/sac/learner.py --config configs/training/config.yaml
+  python olympus/algorithms/sac/learner.py --config olympus/configs/training/config.yaml
 """
 
 import argparse

@@ -15,8 +15,8 @@ check execution and consistency. They do not reproduce paper measurements.
 | Component | Source or attribution |
 | --- | --- |
 | TCP extension and kernel changes | [Linux 6.13.7 patch and modules](kernel/README.md). The patch includes the previously omitted DeepCC implementation from the matching test kernel, with Soheil Abbasloo’s Orca attribution intact. The modules retain their authorship and license declarations. |
-| Astraea | [TensorFlow inference code](astraea/) and [kernel controller](kernel/tcp-astraea/). The separate [Olympus MA-TD3 implementation](olympus/algorithms/ma_td3/) documents the algorithm reference. |
-| Orca | [Olympus agent](olympus/algorithms/orca/). The original external baseline uses a separate installation. |
+| Astraea | [TensorFlow inference code](astraea) and [kernel controller](kernel/tcp-astraea). The separate [Olympus MA-TD3 implementation](olympus/algorithms/ma_td3) documents the algorithm reference. |
+| Orca | [Olympus agent](olympus/algorithms/orca). The original external baseline uses a separate installation. |
 | OMNeT++ and RayNet | [.gitmodules](.gitmodules) identifies upstream repositories. Git records the two revisions. [The builder](olympus/environments/raynet/sim/build_all.sh) records INET and extension sources. |
 | IFIP benchmark methodology | [Benchmark documentation](benchmarks/REFERENCE.md) identifies the prior study and implementation details. |
 
