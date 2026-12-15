@@ -2,7 +2,7 @@
 #
 # Run:
 #   sudo mn -c
-#   sudo -E env PATH="$PATH" HOME="$HOME" python3 olympus/orchestrator.py --config olympus/configs/training/astraea.yaml
+#   sudo -E env PATH="$PATH" HOME="$HOME" python3 olympus/orchestrator.py --config olympus/configs/training/other/astraea.yaml
 #
 # The learner is named for its architecture (olympus/algorithms/ma_td3).
 # Its Astraea-specific components retain their protocol names: the 10-feature

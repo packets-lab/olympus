@@ -18,7 +18,7 @@ class ProteusEnvironmentTest(unittest.TestCase):
             return yaml.safe_load(stream)
 
     def test_training_preset_selects_proteus_for_500_episodes(self):
-        with open(os.path.join(_ROOT, '..', 'olympus', 'configs', 'training', 'proteus.yaml')) as stream:
+        with open(os.path.join(_ROOT, '..', 'olympus', 'configs', 'training', 'other', 'proteus.yaml')) as stream:
             cfg = yaml.safe_load(stream)
 
         self.assertEqual(cfg['runtime'], {

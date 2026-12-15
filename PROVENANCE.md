@@ -8,6 +8,11 @@ MA-Dreamer learner, replay and training updates, prediction diagnostics,
 additional Mininet scenarios, deployment improvements and a unified benchmark
 runner. The training preset and benchmark registry are release configurations.
 
+The uploaded Olympusv2 benchmark registry and figures identify DreamerV3 and
+Orca as Olympus-trained controllers in an IFIP 2026 comparison. The upload
+does not establish the INFOCOM paper model list. See the
+[training inventory](olympus/configs/training/README.md).
+
 The Figshare record will determine which trained controllers are available.
 Only the code and experiment definitions are included here. The CPU tests
 check execution and consistency. They do not reproduce paper measurements.

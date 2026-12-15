@@ -16,7 +16,7 @@
 #
 # Run (mixed Orca needs root for the Mininet pool; RayNet tolerates it):
 #   sudo mn -c
-#   sudo -E env PATH="$PATH" HOME="$HOME" ./venv_training/bin/python olympus/train.py --config olympus/configs/training/unify.yaml
+#   sudo -E env PATH="$PATH" HOME="$HOME" ./venv_training/bin/python olympus/train.py --config olympus/configs/training/other/unify.yaml
 
 runtime:
   algorithm: dreamer_v3

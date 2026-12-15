@@ -59,3 +59,6 @@ data_debug/
 workloads/jellyfin/all-runs.csv
 *.jsonl
 data_reference/
+
+# Local source upload, retained outside the publication history
+/Olympusv2/

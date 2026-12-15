@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class ReleaseTest(unittest.TestCase):
     def test_training_presets(self):
-        for path in sorted((ROOT / 'olympus/configs/training').glob('*.yaml')):
+        for path in sorted((ROOT / 'olympus/configs/training').rglob('*.yaml')):
             with self.subTest(preset=path.name):
                 cfg = yaml.safe_load(path.read_text())
                 self.assertIs(cfg['outputs']['plot_episodes'], True)

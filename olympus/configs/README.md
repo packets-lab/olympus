@@ -2,7 +2,7 @@
 
 This directory contains the project YAML files, grouped by use.
 
-- `training/` contains the training presets. `training/config.yaml` is the default.
+- [training/](training/README.md) groups the uploaded comparison presets and additional configurations. `training/config.yaml` is the MA-Dreamer default.
 - `environments/` contains Mininet and RayNet scenarios.
 - `benchmarks/` contains the controller registry and experiment configurations.
 - `deployment/` contains example configurations for each deployment service.
