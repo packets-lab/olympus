@@ -9,7 +9,7 @@ Start with a trusted SAC checkpoint and matching configuration.
 
 ```bash
 sudo -E ./venv_training/bin/python -m olympus.deployment_crl.run \
-  --config olympus/deployment_crl/config.example.yaml \
+  --config configs/deployment/continual/config.example.yaml \
   --checkpoint /absolute/path/to/sac_cwnd_model.pt
 ```
 

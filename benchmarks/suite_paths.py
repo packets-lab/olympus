@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 def config_path(suite: str, stochastic: bool = True) -> Path:
     """The suite's config_stochastic.yaml, or config.yaml for deterministic."""
     name = 'config_stochastic.yaml' if stochastic else 'config.yaml'
-    return HERE / suite / name
+    return HERE.parent / 'configs' / 'benchmarks' / suite / name
 
 
 def output_root(suite: str, stochastic: bool = True) -> Path:
@@ -29,4 +29,4 @@ def output_root(suite: str, stochastic: bool = True) -> Path:
     config = config_path(suite, stochastic)
     with config.open() as handle:
         root = Path(str((yaml.safe_load(handle) or {}).get('output_root', 'data')))
-    return root if root.is_absolute() else config.parent / root
+    return root if root.is_absolute() else (config.parent / root).resolve()

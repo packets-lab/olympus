@@ -13,12 +13,12 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class ProteusEnvironmentTest(unittest.TestCase):
     def _load_environment(self, backend):
-        path = os.path.join(_ROOT, 'environments', backend, 'proteus.yaml')
+        path = os.path.join(_ROOT, '..', 'configs', 'environments', backend, 'proteus.yaml')
         with open(path) as stream:
             return yaml.safe_load(stream)
 
     def test_training_preset_selects_proteus_for_500_episodes(self):
-        with open(os.path.join(_ROOT, 'proteus.yaml')) as stream:
+        with open(os.path.join(_ROOT, '..', 'configs', 'training', 'proteus.yaml')) as stream:
             cfg = yaml.safe_load(stream)
 
         self.assertEqual(cfg['runtime'], {

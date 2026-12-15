@@ -17,7 +17,7 @@ algorithm-specific parts and are marked `# TODO`; see td3/learner.py for a
 complete, working reference.
 
 Usage (started by the orchestrator):
-  python olympus/algorithms/<your_alg>/learner.py --config olympus/config.yaml --port 6301
+  python olympus/algorithms/<your_alg>/learner.py --config configs/training/config.yaml --port 6301
 """
 
 import argparse

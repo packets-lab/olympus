@@ -13,7 +13,7 @@ import tempfile
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-APPROACHES_CONFIG = ROOT / 'benchmarks' / 'config.yaml'
+APPROACHES_CONFIG = ROOT / 'configs' / 'benchmarks' / 'config.yaml'
 
 
 def load_approaches(path=APPROACHES_CONFIG):
@@ -260,7 +260,7 @@ def main(argv=None):
             return code
     if args.no_plot:
         return 0
-    plotter = config.with_name('plot.py')
+    plotter = ROOT / 'benchmarks/scenarios' / config.parent.name / 'plot.py'
     return subprocess.run(
         [sys.executable, str(plotter), '--config', str(config)]
         + (['--debug'] if args.debug else []),

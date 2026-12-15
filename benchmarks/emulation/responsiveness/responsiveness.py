@@ -8,7 +8,7 @@ Runs each selected approach for the same 50 deterministic random BW/RTT traces:
 Example:
   sudo -E env PATH="$PATH" HOME="$HOME" \\
     ./venv_training/bin/python benchmarks/emulation/responsiveness/responsiveness.py \\
-      --config benchmarks/emulation/responsiveness/config.yaml
+      --config configs/benchmarks/emulation/responsiveness/config.yaml
 """
 
 import argparse
@@ -42,7 +42,7 @@ import numpy as np
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _BENCHMARKS = os.path.dirname(_HERE)
 _ROOT = os.path.dirname(os.path.dirname(_BENCHMARKS))
-_DEFAULT_CONFIG = os.path.join(_HERE, 'config.yaml')
+_DEFAULT_CONFIG = os.path.join(_ROOT, 'configs', 'benchmarks', 'emulation/responsiveness', 'config.yaml')
 sys.path.insert(0, _ROOT)
 
 from olympus.environments.mininet.env import MininetEnv

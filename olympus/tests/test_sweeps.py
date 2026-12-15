@@ -20,7 +20,8 @@ import matplotlib.pyplot as plt
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BENCHMARKS = ROOT / 'benchmarks'
+BENCHMARKS = ROOT / 'configs' / 'benchmarks'
+RESULTS = ROOT / 'benchmarks'
 RTTS = list(range(10, 201, 10))
 QUEUES = [1]
 # Staggered suite -> its folder under benchmarks.
@@ -155,12 +156,12 @@ class SweepConfigTest(unittest.TestCase):
 
     def test_results_folders_come_from_suite_configs(self):
         from benchmarks.suite_paths import output_root
-        self.assertEqual(output_root('intra'), BENCHMARKS / 'intra' / 'two_flow')
-        self.assertEqual(output_root('inter'), BENCHMARKS / 'inter' / 'two_flow')
+        self.assertEqual(output_root('intra'), RESULTS / 'intra' / 'two_flow')
+        self.assertEqual(output_root('inter'), RESULTS / 'inter' / 'two_flow')
         self.assertEqual(output_root('intra', stochastic=False),
-                         BENCHMARKS / 'intra' / 'data')
+                         RESULTS / 'intra' / 'data')
         self.assertEqual(output_root('intra/three_flow'),
-                         BENCHMARKS / 'intra' / 'three_flow' / 'data_stochastic')
+                         RESULTS / 'intra' / 'three_flow' / 'data_stochastic')
         for name, _, config in run_all.BENCHMARKS:
             suite = str(config.parent.relative_to(BENCHMARKS))
             self.assertTrue(config.with_name('config_stochastic.yaml').exists(), name)
@@ -380,6 +381,7 @@ class SweepConfigTest(unittest.TestCase):
                 cfg = yaml.safe_load(
                     (BENCHMARKS / 'inter' / folder / 'config_stochastic.yaml').read_text())
                 cfg['approaches_config'] = str(BENCHMARKS / 'config.yaml')
+                cfg['output_root'] = 'data_stochastic'
                 (root / folder / 'data_stochastic').mkdir(parents=True)
                 (root / folder / 'config_stochastic.yaml').write_text(yaml.safe_dump(cfg))
                 rows = [{

@@ -15,7 +15,7 @@ in this package, with PPO-specific additions:
 
 Usage (started by orchestrator):
   python olympus/algorithms/recurrent_ppo/learner.py \\
-      --config olympus/config.yaml
+      --config configs/training/config.yaml
 """
 
 import argparse

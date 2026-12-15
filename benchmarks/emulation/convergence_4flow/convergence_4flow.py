@@ -1224,7 +1224,7 @@ def _replot_all(output_root: str, cfg: dict, bench: dict,
 def main() -> None:
     ap = argparse.ArgumentParser(
         description='Run the four-flow staggered convergence benchmark.')
-    ap.add_argument('--config', default=os.path.join(_HERE, 'config.yaml'))
+    ap.add_argument('--config', default=os.path.join(_ROOT, 'configs', 'benchmarks', 'emulation/convergence_4flow', 'config.yaml'))
     ap.add_argument('--approach', action='append', default=None,
                     help='approach data_folder/name to run; repeatable')
     ap.add_argument('--plot-only', action='store_true',

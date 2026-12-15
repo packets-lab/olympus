@@ -111,7 +111,7 @@ def run():
         "OLYMPUS_FLOW_ID", "OC_FLOW_ID", "ASTRAEA_FLOW_ID")
 
     # Orca hands the connection to the agent only after startup: the base CC
-    # (cubic, per `listener_cc` in olympus/orca.yaml) owns cwnd for a fixed
+    # (cubic, per `listener_cc` in configs/training/orca.yaml) owns cwnd for a fixed
     # warmup, then the agent takes over permanently. Deploying without this
     # puts the actor in a regime it never saw in replay.
     #

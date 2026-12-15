@@ -31,9 +31,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 
 DEFAULT_CONFIGS = {
-    'intra_rtt': PAPER_ROOT / 'intra' / 'config_reference.yaml',
-    'inter_rtt': PAPER_ROOT / 'inter' / 'config_reference.yaml',
-    'efficiency': PAPER_ROOT / 'efficiency' / 'config_reference.yaml',
+    'intra_rtt': ROOT / 'configs/benchmarks/intra/config_reference.yaml',
+    'inter_rtt': ROOT / 'configs/benchmarks/inter/config_reference.yaml',
+    'efficiency': ROOT / 'configs/benchmarks/efficiency/config_reference.yaml',
 }
 
 # Deliberately unique in both colour and shape.  This figure compares closely

@@ -16,7 +16,7 @@ broadcast/save. The MBPO additions are confined to:
 
 Usage (started by orchestrator):
   python olympus/algorithms/mbpo_td3/learner.py \
-    --config olympus/config.yaml
+    --config configs/training/config.yaml
 """
 
 import argparse

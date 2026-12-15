@@ -20,7 +20,7 @@ def join_times(config, manifest, overlay):
     return []
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(); parser.add_argument('--config',default=str(Path(__file__).with_name('config.yaml'))); parser.add_argument('--output'); parser.add_argument('--debug',action='store_true'); args=parser.parse_args(argv); config=Path(args.config).resolve(); manifest,overlay=load_benchmark(config,debug=args.debug); joins=join_times(config,manifest,overlay); root=output_root(config,manifest); output=Path(args.output) if args.output else root/'benchmark_summary.pdf'; output.parent.mkdir(parents=True,exist_ok=True); metadata=metadata_index(return_rows(root)); records=[]
+    parser=argparse.ArgumentParser(); parser.add_argument('--config',default=str((Path(__file__).resolve().parents[3] / 'configs/benchmarks/scenarios/convergence_4flow' / 'config.yaml'))); parser.add_argument('--output'); parser.add_argument('--debug',action='store_true'); args=parser.parse_args(argv); config=Path(args.config).resolve(); manifest,overlay=load_benchmark(config,debug=args.debug); joins=join_times(config,manifest,overlay); root=output_root(config,manifest); output=Path(args.output) if args.output else root/'benchmark_summary.pdf'; output.parent.mkdir(parents=True,exist_ok=True); metadata=metadata_index(return_rows(root)); records=[]
     for key,traces in episode_traces(root).items():
         aligned=aligned_throughput(traces); meta=metadata.get(key,{})
         if aligned is None or not np.isfinite(number(meta,'bw')) or number(meta,'bw')<=0: continue

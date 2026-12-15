@@ -39,7 +39,7 @@ import numpy as np
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _BENCHMARKS = os.path.dirname(_HERE)
 _ROOT = os.path.dirname(_BENCHMARKS)
-_DEFAULT_CONFIG = os.path.join(_HERE, 'config_stochastic.yaml')
+_DEFAULT_CONFIG = os.path.join(_ROOT, 'configs', 'benchmarks', 'responsiveness', 'config_stochastic.yaml')
 sys.path.insert(0, _ROOT)
 
 from olympus.environments.mininet.env import MininetEnv

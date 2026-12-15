@@ -98,7 +98,7 @@ def plot_from_config(config_path: str, equidistant_x: bool = False,
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', default=str(Path(__file__).with_name('config_stochastic.yaml')))
+    parser.add_argument('--config', default=str((Path(__file__).resolve().parents[2] / 'configs/benchmarks/bandwidth' / 'config_stochastic.yaml')))
     parser.add_argument('--equidistant-x', action='store_true',
                         help='space tested bandwidths evenly, in order, labelled by value')
     parser.add_argument('--model', help='only redraw this model\'s per-model view')

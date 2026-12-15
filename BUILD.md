@@ -131,7 +131,7 @@ Three C binaries:
 
 | Binary | Built from | Used by |
 | --- | --- | --- |
-| `olympus/oc_bridge` | `olympus/oc_bridge.c` (via `olympus/build_listener.sh`) | the orchestrator, once per flow — `paths.listener` in `olympus/config.yaml` |
+| `olympus/oc_bridge` | `olympus/oc_bridge.c` (via `olympus/build_listener.sh`) | the orchestrator, once per flow — `paths.listener` in `configs/training/config.yaml` |
 | `astraea_listener` | `astraea_listener.c` | the deployments and `kind: astraea` benchmark approaches |
 | `oc_listener` | `oc_listener.c` | legacy option-critic entry points |
 

@@ -7,7 +7,7 @@ CUBIC dry run work without a download.
 ## Find the files for an experiment
 
 From the repository root, list the files expected by the chosen benchmark.
-Omit the approach name to list the entire [registry](benchmarks/config.yaml).
+Omit the approach name to list the entire [registry](configs/benchmarks/config.yaml).
 
 ```bash
 ./venv_training/bin/python tools/weights.py ma_dreamer_general

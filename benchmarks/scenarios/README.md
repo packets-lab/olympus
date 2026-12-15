@@ -2,7 +2,7 @@
 
 Each experiment combines a `scenario.yaml` network trace with a `config.yaml`
 matrix of Olympus checkpoints and backends. Checkpoint names come from the
-shared [controller registry](../config.yaml).
+[configuration directory](../../configs/benchmarks/scenarios/) and shared [controller registry](../../configs/benchmarks/config.yaml).
 
 ```bash
 python -m benchmarks --profile scenarios --experiment fairness --debug --dry-run

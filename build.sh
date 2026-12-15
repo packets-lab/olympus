@@ -271,7 +271,7 @@ stage_native() {
     log "native binaries"
 
     # The bridge the orchestrator launches per flow (paths.listener in
-    # olympus/config.yaml). It must be compiled on the machine that runs it:
+    # configs/training/config.yaml). It must be compiled on the machine that runs it:
     # a binary built against a different glibc fails exec silently and the
     # episodes then run agentless.
     run_as_install_user "$ROOT/olympus/build_listener.sh"

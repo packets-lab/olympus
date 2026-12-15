@@ -12,7 +12,7 @@ os.makedirs(os.environ['MPLCONFIGDIR'], exist_ok=True)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _BENCHMARKS = os.path.dirname(_HERE)
 _ROOT = os.path.dirname(os.path.dirname(_BENCHMARKS))
-_DEFAULT_CONFIG = os.path.join(_HERE, 'config.yaml')
+_DEFAULT_CONFIG = os.path.join(_ROOT, 'configs', 'benchmarks', 'emulation/responsiveness', 'config.yaml')
 sys.path.insert(0, _ROOT)
 
 from benchmarks.emulation.responsiveness.responsiveness import (

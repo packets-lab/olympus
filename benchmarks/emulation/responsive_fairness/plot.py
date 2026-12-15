@@ -7,7 +7,7 @@ list of benchmark ``data_folders`` and gets one 3-panel PDF: aggregate Goodput
 CDF | SRTT CDF | Jain fairness CDF (7 flows), pooled across every flow count.
 
 Plot labels are taken from the shared approaches registry
-(``benchmarks/config.yaml`` via ``approaches_config``), so a folder is drawn
+(``configs/benchmarks/config.yaml`` via ``approaches_config``), so a folder is drawn
 with the same label used everywhere else. Experiment execution never calls this
 script; run it by hand after a benchmark completes:
 
@@ -50,8 +50,8 @@ from benchmarks.emulation.responsive_fairness.responsive_fairness import (
     _slug,
 )
 
-_DEFAULT_CONFIG = os.path.join(_HERE, 'config.yaml')
-_DEFAULT_FIGURES = os.path.join(_HERE, 'figures.yaml')
+_DEFAULT_CONFIG = os.path.join(_ROOT, 'configs', 'benchmarks', 'emulation/responsive_fairness', 'config.yaml')
+_DEFAULT_FIGURES = os.path.join(_ROOT, 'configs', 'benchmarks', 'emulation/responsive_fairness', 'figures.yaml')
 
 # Fairness CDF is drawn for this flow count only (fairness is most meaningful
 # with the most concurrent flows in the sweep).
@@ -376,7 +376,7 @@ def main() -> None:
     args = ap.parse_args()
 
     config_path = os.path.abspath(args.config)
-    # Merges the shared benchmarks/config.yaml approaches (with their plot
+    # Merges the shared configs/benchmarks/config.yaml approaches (with their plot
     # labels) via approaches_config, so folders are labelled consistently.
     cfg = _load_benchmark_config(config_path)
     bench = _bench_cfg(cfg)

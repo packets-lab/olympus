@@ -179,7 +179,7 @@ def suite_configs(training, config_path, checkpoint, episode, unit='episode'):
     }
     # Use the project's actual deployed baseline definitions (BBRv3 registers
     # as "bbr" on this host; Astraea needs its released model and listener).
-    registry = Path(__file__).resolve().parents[1] / 'benchmarks/config.yaml'
+    registry = Path(__file__).resolve().parents[1] / 'configs/benchmarks/config.yaml'
     with registry.open() as handle:
         available = yaml.safe_load(handle)['approaches']
     baselines = []

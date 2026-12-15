@@ -25,7 +25,7 @@ def scheduled(root):
     return rows
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(); parser.add_argument('--config', default=str(Path(__file__).with_name('config.yaml'))); parser.add_argument('--output'); parser.add_argument('--debug', action='store_true')
+    parser = argparse.ArgumentParser(); parser.add_argument('--config', default=str((Path(__file__).resolve().parents[3] / 'configs/benchmarks/scenarios/responsiveness' / 'config.yaml'))); parser.add_argument('--output'); parser.add_argument('--debug', action='store_true')
     args = parser.parse_args(argv); config = Path(args.config).resolve()
     manifest, _ = load_benchmark(config, debug=args.debug); root = output_root(config, manifest)
     output = Path(args.output) if args.output else root / 'benchmark_summary.pdf'; output.parent.mkdir(parents=True, exist_ok=True)

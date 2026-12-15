@@ -18,7 +18,7 @@ def _plot(config_path: str) -> int:
 
 
 def main(argv=None) -> int:
-    config = str(Path(__file__).with_name('config_stochastic.yaml'))
+    config = str((Path(__file__).resolve().parents[2] / 'configs/benchmarks/intra' / 'config_stochastic.yaml'))
     return run(config, 'intra_rtt', _plot, argv)
 
 

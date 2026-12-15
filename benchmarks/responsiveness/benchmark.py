@@ -88,7 +88,7 @@ def _add_loss(entries: list, seed: int, bench: dict) -> None:
 def _parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description='Run dynamic RTT responsiveness at every configured queue size.')
-    parser.add_argument('--config', default=str(Path(__file__).with_name('config_stochastic.yaml')))
+    parser.add_argument('--config', default=str((Path(__file__).resolve().parents[2] / 'configs/benchmarks/responsiveness' / 'config_stochastic.yaml')))
     parser.add_argument('--approach', action='append', default=[])
     parser.add_argument('--plot-only', action='store_true')
     parser.add_argument('--dry-run', action='store_true')

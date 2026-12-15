@@ -7,7 +7,7 @@ TD3, MBPO-TD3, DreamerV3 and MA-Dreamer. MA-Dreamer inference uses the local
 world model and actor.
 
 Build the patched kernel and listener using the [build guide](../../BUILD.md).
-Copy [config.example.yaml](config.example.yaml), set a trusted checkpoint and
+Copy [config.example.yaml](../../configs/deployment/batch/config.example.yaml), set a trusted checkpoint and
 matching configuration, then start the service on a dedicated host.
 
 ```bash

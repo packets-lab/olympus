@@ -31,6 +31,7 @@ and benchmark dry runs.
 
 | Goal | Guide |
 | --- | --- |
+| Find training, environment, benchmark or deployment settings | [Configuration files](configs/README.md) |
 | Build Mininet, the kernel interface or RayNet | [Build guide](BUILD.md) |
 | Train or evaluate a controller | [Experiment guide](QUICKSTART.md) |
 | Install checkpoints | [Weights](WEIGHTS.md) |
@@ -46,7 +47,7 @@ The orchestrator starts the learner and workers. Workers collect transitions
 for the learner and receive updated policy parameters. Runs save checkpoints,
 resolved configuration, telemetry and episode PDFs.
 
-The default [MA-Dreamer preset](olympus/config.yaml) uses the Astraea TCP
+The default [MA-Dreamer preset](configs/training/config.yaml) uses the Astraea TCP
 observation and action with the SAGE reward. The local model and shared actor
 run per flow. A global world model supports training. Use a checkpoint trained
 with the matching configuration.

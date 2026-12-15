@@ -168,7 +168,7 @@ def plot_from_config(config_path: str) -> int:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        '--config', default=str(Path(__file__).with_name('config_stochastic.yaml')))
+        '--config', default=str((Path(__file__).resolve().parents[2] / 'configs/benchmarks/responsiveness_loss' / 'config_stochastic.yaml')))
     args = parser.parse_args(argv)
     return plot_from_config(args.config)
 

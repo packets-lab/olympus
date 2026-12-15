@@ -369,7 +369,7 @@ At minimum, verify:
 
 ### 5. Add configuration
 
-Add an entry under `algorithms:` in `olympus/config.yaml`:
+Add an entry under `algorithms:` in `configs/training/config.yaml`:
 
 ```yaml
 algorithms:
