@@ -54,5 +54,5 @@ run per flow. A global world model supports training. Use a checkpoint trained
 with the matching configuration.
 
 Keep the resolved configuration, software versions, seed, checkpoint hash,
-traces and benchmark CSVs with each result. [Provenance](PROVENANCE.md)
+traces and benchmark CSVs with each result. [Sources and dependencies](SOURCES.md)
 describes the source and external dependencies.
