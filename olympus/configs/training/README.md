@@ -22,12 +22,12 @@ The uploaded IFIP 2026 benchmark registry identifies these snapshots.
 | Orca recreation | `olympus/models/reps/orca_20260720-213851/checkpoints/orca_400_cwnd_model.pt` |
 | Astraea recreation | `olympus/models/reps/ma_td3_20260723-234929/checkpoints/ma_td3_450_cwnd_model.pt` |
 
-The upload also includes `olympus/models/sac_crl/sac_crl.pt` with a resolved
-continual-service configuration. That checkpoint records the `proteus` state
-name, which this release does not provide. It cannot be loaded unchanged;
-validate and migrate its metadata before use. The Figshare record is pending. Keep each
-checkpoint with the resolved configuration from its run. Starting presets do
-not replace resolved configurations.
+The intended location for continual-learning snapshots is
+`olympus/models/continual_learning/`; they are not included in this repository.
+The Figshare record is pending. Keep each checkpoint with the resolved
+configuration from its run; starting presets do not replace it. The previously
+uploaded `sac_crl.pt` records the `proteus` state name, which this release does
+not provide. Validate and migrate its metadata before use.
 
 The root `config.yaml` selects standard MA-Dreamer, retained as an optional
 Olympus capability. The `other/` folder contains additional presets. The

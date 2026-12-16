@@ -29,6 +29,15 @@ Some registrations also refer to a versioned preset under `olympus/`.
 Keep the neighboring resolved configuration for direct evaluation and for
 recovering model-specific parameters. Original Orca requires an external installation as described in the [baseline guide](benchmarks/REFERENCE.md).
 
+## Continual-learning snapshots
+
+The intended layout for continual-learning snapshots is
+`olympus/models/continual_learning/`, with `champion/` for the starting SAC
+checkpoint and `continual/` for the later service checkpoint. The model
+directory is Git-ignored; snapshots and their manifest are not included in
+this repository. Keep each checkpoint with its resolved configuration and
+replay buffer, and verify its metadata and hashes before use.
+
 ## Check a local installation
 
 ```bash
